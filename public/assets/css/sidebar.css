@@ -1,0 +1,565 @@
+/* ==========================================================================
+   SISTEMA ERP COSECHA & GESTIÓN - SIDEBAR LATERAL & PANTALLA DE CARGA
+   Diseño responsivo con animación fluida de repliegue y despliegue
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. PANTALLA DE CARGA (SPLASH SCREEN) CON LOGO OFICIAL
+   -------------------------------------------------------------------------- */
+.vb-splash-screen {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    background: radial-gradient(circle at center, #0f3d0a 0%, #071f05 60%, #031002 100%);
+    z-index: 999999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), 
+                visibility 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+                transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    font-family: 'Source Sans Pro', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #ffffff;
+    overflow: hidden;
+}
+
+.vb-splash-screen.vb-splash--hidden {
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(1.04);
+    pointer-events: none;
+}
+
+.vb-splash-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 440px;
+    padding: 24px;
+    position: relative;
+    z-index: 2;
+}
+
+/* Contenedor del Logo con Aura Fluida */
+.vb-splash-logo-wrapper {
+    position: relative;
+    width: 160px;
+    height: 160px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Aura brillante pulsante detrás del logo oficial */
+.vb-splash-aura {
+    position: absolute;
+    inset: -12px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(85, 14, 58, 0.5) 0%, rgba(19, 73, 11, 0.4) 60%, transparent 80%);
+    filter: blur(14px);
+    animation: vbAuraPulse 3s infinite ease-in-out;
+}
+
+@keyframes vbAuraPulse {
+    0%, 100% { transform: scale(0.95); opacity: 0.6; }
+    50% { transform: scale(1.15); opacity: 1; }
+}
+
+/* Imagen del Logo Oficial con Animación de Entrada Suave */
+.vb-splash-logo {
+    width: 140px;
+    height: 140px;
+    border-radius: 20px;
+    object-fit: cover;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5), 0 0 0 3px rgba(255, 255, 255, 0.2);
+    position: relative;
+    z-index: 2;
+    animation: vbLogoEnter 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards,
+               vbLogoFloat 4s infinite ease-in-out 1.2s;
+    background: #ffffff;
+    padding: 3px;
+}
+
+@keyframes vbLogoEnter {
+    0% {
+        opacity: 0;
+        transform: scale(0.7) translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes vbLogoFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+.vb-splash-title {
+    font-size: 1.45rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+    letter-spacing: 0.5px;
+    color: #ffffff;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.vb-splash-subtitle {
+    font-size: 0.9rem;
+    color: #a4d49e;
+    margin-bottom: 24px;
+    font-weight: 400;
+}
+
+/* Barra de Progreso Fluida */
+.vb-splash-progress-track {
+    width: 220px;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 14px;
+}
+
+.vb-splash-progress-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #a4d49e, #ffffff, #d92027);
+    border-radius: 10px;
+    transition: width 0.4s ease;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+}
+
+.vb-splash-status {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.7);
+    letter-spacing: 0.4px;
+}
+
+.vb-splash-skip-btn {
+    margin-top: 18px;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: rgba(255, 255, 255, 0.75);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.vb-splash-skip-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    border-color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   2. BARRA DE NAVEGACIÓN LATERAL IZQUIERDA (SIDEBAR)
+   -------------------------------------------------------------------------- */
+.vb-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 270px;
+    background: linear-gradient(180deg, #0e3708 0%, #082105 100%);
+    border-right: 3px solid var(--vb-berry, #550e3a);
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.15);
+    z-index: 1040;
+    display: flex;
+    flex-direction: column;
+    transition: width 0.35s cubic-bezier(0.25, 1, 0.5, 1),
+                transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+    user-select: none;
+    overflow-x: hidden;
+}
+
+/* Cabecera del Sidebar */
+.vb-sidebar__header {
+    height: 75px;
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(0, 0, 0, 0.15);
+}
+
+.vb-sidebar__logo {
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+    border-radius: 10px;
+    object-fit: cover;
+    background: #ffffff;
+    padding: 2px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    transition: all 0.35s ease;
+}
+
+.vb-sidebar__brand-info {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    white-space: nowrap;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.vb-sidebar__brand-name {
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 1rem;
+    line-height: 1.2;
+}
+
+.vb-sidebar__brand-rut {
+    font-size: 0.72rem;
+    color: #a4d49e;
+    letter-spacing: 0.3px;
+}
+
+/* Cuerpo de Navegación */
+.vb-sidebar__nav {
+    flex: 1;
+    padding: 1rem 0.6rem;
+    overflow-y: auto;
+    overflow-x: hidden;
+    list-style: none;
+    margin: 0;
+}
+
+.vb-sidebar__nav::-webkit-scrollbar {
+    width: 5px;
+}
+
+.vb-sidebar__nav::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+}
+
+.vb-sidebar__item {
+    margin-bottom: 4px;
+}
+
+.vb-sidebar__section-title {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.4);
+    letter-spacing: 0.8px;
+    padding: 12px 14px 6px;
+    white-space: nowrap;
+    transition: opacity 0.2s ease;
+}
+
+/* Enlaces del Sidebar */
+.vb-sidebar__link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 0.65rem 0.9rem;
+    color: #e2f0e0 !important;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border-radius: 8px;
+    transition: all 0.25s ease;
+    white-space: nowrap;
+    position: relative;
+    border: none;
+    background: transparent;
+    width: 100%;
+    text-align: left;
+}
+
+.vb-sidebar__link i.nav-icon {
+    font-size: 1.15rem;
+    width: 24px;
+    text-align: center;
+    flex-shrink: 0;
+    color: #a8d5a2;
+    transition: all 0.25s ease;
+}
+
+.vb-sidebar__link span.nav-text {
+    flex: 1;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.vb-sidebar__link:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff !important;
+    transform: translateX(3px);
+}
+
+.vb-sidebar__link:hover i.nav-icon {
+    color: #ffffff;
+    transform: scale(1.1);
+}
+
+.vb-sidebar__link.active {
+    background: linear-gradient(90deg, rgba(85, 14, 58, 0.6) 0%, rgba(19, 73, 11, 0.8) 100%);
+    color: #ffffff !important;
+    border-left: 4px solid #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.vb-sidebar__link.active i.nav-icon {
+    color: #ffffff;
+}
+
+/* Acordeón de Maestros */
+.vb-sidebar__submenu-toggle {
+    cursor: pointer;
+}
+
+.vb-sidebar__arrow {
+    font-size: 0.75rem;
+    transition: transform 0.3s ease;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.vb-sidebar__submenu-toggle[aria-expanded="true"] .vb-sidebar__arrow {
+    transform: rotate(180deg);
+    color: #ffffff;
+}
+
+.vb-sidebar__submenu {
+    list-style: none;
+    padding-left: 20px;
+    margin: 4px 0 8px;
+    border-left: 2px solid rgba(255, 255, 255, 0.15);
+    margin-left: 20px;
+}
+
+.vb-sidebar__sublink {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0.45rem 0.75rem;
+    font-size: 0.88rem;
+    color: #c9e3c6 !important;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.vb-sidebar__sublink:hover,
+.vb-sidebar__sublink.active {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff !important;
+}
+
+/* Pie del Sidebar */
+.vb-sidebar__footer {
+    padding: 0.85rem 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.vb-sidebar__footer-badge {
+    font-size: 0.75rem;
+    color: #a4d49e;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   3. ESTADO REPLEGADO (COLLAPSED) EN ESCRITORIO
+   -------------------------------------------------------------------------- */
+body.vb-sidebar--collapsed .vb-sidebar {
+    width: 76px;
+}
+
+body.vb-sidebar--collapsed .vb-sidebar__brand-info,
+body.vb-sidebar--collapsed .vb-sidebar__section-title,
+body.vb-sidebar--collapsed .vb-sidebar__arrow,
+body.vb-sidebar--collapsed .vb-sidebar__footer-badge span,
+body.vb-sidebar--collapsed .nav-text {
+    opacity: 0;
+    pointer-events: none;
+    width: 0;
+    overflow: hidden;
+    position: absolute;
+}
+
+body.vb-sidebar--collapsed .vb-sidebar__logo {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    margin: 0 auto;
+}
+
+body.vb-sidebar--collapsed .vb-sidebar__link {
+    justify-content: center;
+    padding: 0.75rem 0;
+    transform: none !important;
+}
+
+body.vb-sidebar--collapsed .vb-sidebar__link i.nav-icon {
+    font-size: 1.3rem;
+    margin: 0;
+}
+
+body.vb-sidebar--collapsed .vb-sidebar__submenu {
+    display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. BARRA SUPERIOR (TOPBAR) & CONTENEDOR PRINCIPAL
+   -------------------------------------------------------------------------- */
+.vb-topbar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 270px;
+    height: 64px;
+    background: #ffffff;
+    border-bottom: 2px solid var(--vb-border, #d4e0d2);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    z-index: 1030;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.5rem;
+    transition: left 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+body.vb-sidebar--collapsed .vb-topbar {
+    left: 76px;
+}
+
+/* Botón Hamburguesa Animado */
+.vb-btn-hamburger {
+    background: #eef6ed;
+    color: var(--vb-primary, #13490b);
+    border: 1px solid var(--vb-border, #d4e0d2);
+    border-radius: 8px;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.25rem;
+    transition: all 0.25s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.vb-btn-hamburger:hover {
+    background: var(--vb-primary, #13490b);
+    color: #ffffff;
+    border-color: var(--vb-primary, #13490b);
+    transform: scale(1.05);
+}
+
+body.vb-sidebar--collapsed .vb-btn-hamburger i {
+    transform: rotate(90deg);
+}
+
+.vb-btn-hamburger i {
+    transition: transform 0.35s ease;
+}
+
+/* Contenedor Principal de la App */
+.vb-main-wrapper {
+    margin-left: 270px;
+    padding-top: 64px;
+    min-height: 100vh;
+    transition: margin-left 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+    background-color: var(--vb-bg, #f4f7f4);
+}
+
+body.vb-sidebar--collapsed .vb-main-wrapper {
+    margin-left: 76px;
+}
+
+/* Fondo oscuro / Backdrop en Móvil */
+.vb-sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(2px);
+    z-index: 1035;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+body.vb-sidebar--mobile-open .vb-sidebar-backdrop {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* --------------------------------------------------------------------------
+   5. RESPONSIVIDAD (MÓVIL Y TABLET < 992px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 991.98px) {
+    .vb-sidebar {
+        transform: translateX(-100%);
+        width: 270px !important;
+    }
+
+    body.vb-sidebar--mobile-open .vb-sidebar {
+        transform: translateX(0);
+    }
+
+    .vb-topbar {
+        left: 0 !important;
+    }
+
+    .vb-main-wrapper {
+        margin-left: 0 !important;
+    }
+
+    body.vb-sidebar--collapsed .vb-sidebar {
+        width: 270px;
+    }
+
+    body.vb-sidebar--collapsed .vb-sidebar__brand-info,
+    body.vb-sidebar--collapsed .vb-sidebar__section-title,
+    body.vb-sidebar--collapsed .vb-sidebar__arrow,
+    body.vb-sidebar--collapsed .nav-text {
+        opacity: 1;
+        pointer-events: auto;
+        width: auto;
+        position: static;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   6. COMPATIBILIDAD CON IMPRESIÓN OFICIAL (@media print)
+   -------------------------------------------------------------------------- */
+@media print {
+    .vb-splash-screen,
+    .vb-sidebar,
+    .vb-sidebar-backdrop,
+    .vb-topbar {
+        display: none !important;
+    }
+
+    .vb-main-wrapper {
+        margin-left: 0 !important;
+        padding-top: 0 !important;
+        min-height: auto !important;
+        background-color: transparent !important;
+    }
+}

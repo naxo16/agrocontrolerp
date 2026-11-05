@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📋 Estándar Corporativo de Ciclo de Vida de Desarrollo de Software (SDLC) — ERP Agrícola</title>
+  
+  <!-- Estilos VARK + Feynman Integrados -->
+  <style>
+/**
+ * ═════════════════════════════════════════════════════════════════════════════
+ * Plantilla CSS Formal para Documentos Técnicos y Ejecutivos
+ * Estilo Metodológico: VARK (Visual, Aural, Read/Write, Kinesthetic) + Feynman
+ * Agrícola AgrÃ­cola Demo SpA
+ * ═════════════════════════════════════════════════════════════════════════════
+ * Diseñado para exportación impecable a PDF (A4), HTML y compatibilidad Word.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+/* ─── Variables de Diseño y Paleta Corporativa ────────────────────────────── */
+:root {
+  /* Identidad Corporativa AgrÃ­cola ERP */
+  --vb-navy: #0f2744;
+  --vb-navy-light: #1e3a8a;
+  --vb-emerald: #047857;
+  --vb-emerald-light: #10b981;
+  --vb-slate: #334155;
+  --vb-slate-muted: #64748b;
+  --vb-bg-main: #ffffff;
+  --vb-surface: #f8fafc;
+  --vb-surface-hover: #f1f5f9;
+  --vb-border: #e2e8f0;
+  --vb-border-strong: #cbd5e1;
+
+  /* Metodología Feynman (Claridad, Analogías e Intuición) */
+  --feynman-bg: #fffbeb;
+  --feynman-border: #f59e0b;
+  --feynman-title: #92400e;
+  --feynman-text: #78350f;
+
+  /* Metodología VARK (Canales de Aprendizaje) */
+  --vark-v-color: #2563eb;      /* Visual (Diagramas / Gráficos) */
+  --vark-v-bg: #eff6ff;
+  --vark-a-color: #7c3aed;      /* Aural (Diálogos / Citas Verbales) */
+  --vark-a-bg: #f5f3ff;
+  --vark-r-color: #0284c7;      /* Read/Write (Tablas / Definiciones) */
+  --vark-r-bg: #f0f9ff;
+  --vark-k-color: #059669;      /* Kinesthetic (Paso a Paso / Práctica) */
+  --vark-k-bg: #ecfdf5;
+
+  /* Estados y Severidad */
+  --state-success: #16a34a;
+  --state-warning: #d97706;
+  --state-danger: #dc2626;
+  --state-info: #0284c7;
+
+  /* Tipografía */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', Menlo, Monaco, Consolas, monospace;
+}
+
+/* ─── Reset y Configuración Base del Documento ───────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--vb-slate);
+  background-color: var(--vb-surface);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  margin: 0;
+  padding: 0;
+  background-color: var(--vb-surface);
+}
+
+/* Contenedor tipo documento A4 en pantalla */
+.document-container,
+.markdown-body,
+article {
+  max-width: 860px;
+  margin: 2rem auto;
+  padding: 3.5rem 4rem;
+  background-color: var(--vb-bg-main);
+  border: 1px solid var(--vb-border);
+  border-radius: 8px;
+  box-shadow: 0 4px 20px -2px rgba(15, 39, 68, 0.08);
+}
+
+/* ─── Portada Formal (Cover Page Ejecutiva) ────────────────────────────────── */
+.doc-cover {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 800px;
+  padding: 3rem 0;
+  border-bottom: 2px solid var(--vb-border);
+  margin-bottom: 3rem;
+  page-break-after: always;
+}
+
+.doc-cover-header {
+  border-left: 6px solid var(--vb-emerald);
+  padding-left: 1.5rem;
+}
+
+.doc-cover-badge {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--vb-emerald);
+  background: var(--vark-k-bg);
+  padding: 0.35rem 0.85rem;
+  border-radius: 9999px;
+  border: 1px solid var(--vb-emerald-light);
+  margin-bottom: 1rem;
+}
+
+.doc-cover-title {
+  font-size: 2.6rem;
+  font-weight: 800;
+  color: var(--vb-navy);
+  line-height: 1.2;
+  margin: 0.5rem 0;
+}
+
+.doc-cover-subtitle {
+  font-size: 1.35rem;
+  font-weight: 400;
+  color: var(--vb-slate-muted);
+  margin: 0.5rem 0 0 0;
+}
+
+.doc-cover-meta {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  padding: 1.75rem;
+  background: var(--vb-surface);
+  border: 1px solid var(--vb-border);
+  border-radius: 8px;
+  margin-top: 4rem;
+}
+
+.doc-cover-meta-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.doc-cover-meta-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--vb-slate-muted);
+}
+
+.doc-cover-meta-value {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--vb-navy);
+  margin-top: 0.2rem;
+}
+
+/* ─── Jerarquía de Encabezados (Tipografía Ejecutiva) ─────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--vb-navy);
+  font-weight: 700;
+  line-height: 1.3;
+  margin-top: 2.2rem;
+  margin-bottom: 0.8rem;
+  page-break-after: avoid;
+}
+
+h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  border-bottom: 2px solid var(--vb-navy);
+  padding-bottom: 0.5rem;
+  margin-top: 1rem;
+}
+
+h2 {
+  font-size: 1.45rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--vb-border);
+  padding-bottom: 0.4rem;
+}
+
+h2::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 1.15em;
+  background: var(--vb-emerald);
+  border-radius: 2px;
+}
+
+h3 {
+  font-size: 1.2rem;
+  color: var(--vb-slate);
+}
+
+h4 {
+  font-size: 1.05rem;
+  color: var(--vb-slate);
+}
+
+p {
+  margin-top: 0;
+  margin-bottom: 1.1rem;
+}
+
+strong {
+  font-weight: 700;
+  color: var(--vb-navy);
+}
+
+hr {
+  border: 0;
+  height: 1px;
+  background: var(--vb-border);
+  margin: 2.5rem 0;
+}
+
+/* ─── Enlaces e Hipervínculos ────────────────────────────────────────────── */
+a {
+  color: var(--vb-navy-light);
+  text-decoration: none;
+  font-weight: 500;
+  border-bottom: 1px dotted var(--vb-navy-light);
+  transition: all 0.15s ease-in-out;
+}
+
+a:hover {
+  color: var(--vb-emerald);
+  border-bottom-style: solid;
+}
+
+/* ─── 💡 COMPONENTES FEYNMAN (Intuición y Simplificación) ─────────────────── */
+/* Caja principal de Intuición Feynman */
+.feynman-box,
+div.feynman {
+  background: var(--feynman-bg);
+  border: 1px solid var(--feynman-border);
+  border-left: 6px solid var(--feynman-border);
+  border-radius: 6px;
+  padding: 1.25rem 1.5rem;
+  margin: 1.5rem 0;
+  color: var(--feynman-text);
+  page-break-inside: avoid;
+}
+
+.feynman-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--feynman-title);
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.feynman-title::before {
+  content: "💡";
+  font-size: 1.25rem;
+}
+
+/* Analogía Feynman (Traducir a la vida cotidiana) */
+.feynman-analogy {
+  background: #fdf4ff;
+  border-left: 5px solid #d946ef;
+  border-radius: 4px;
+  padding: 1rem 1.25rem;
+  margin: 1.25rem 0;
+  color: #701a75;
+  font-style: italic;
+  page-break-inside: avoid;
+}
+
+.feynman-analogy strong {
+  font-style: normal;
+  color: #86198f;
+}
+
+/* ─── 🎯 COMPONENTES VARK (Canales de Comprensión) ────────────────────────── */
+
+/* [V] Visual: Tarjetas de Resumen & Cuadrícula de Métricas */
+.vark-v-block {
+  background: var(--vark-v-bg);
+  border: 1px solid #bfdbfe;
+  border-left: 5px solid var(--vark-v-color);
+  border-radius: 6px;
+  padding: 1.25rem;
+  margin: 1.5rem 0;
+  page-break-inside: avoid;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+  page-break-inside: avoid;
+}
+
+.kpi-card {
+  background: var(--vb-surface);
+  border: 1px solid var(--vb-border);
+  border-top: 4px solid var(--vb-emerald);
+  border-radius: 6px;
+  padding: 1.1rem;
+  text-align: center;
+}
+
+.kpi-number {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--vb-navy);
+  line-height: 1.1;
+  margin: 0.3rem 0;
+}
+
+.kpi-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--vb-slate-muted);
+  letter-spacing: 0.05em;
+}
+
+/* [A] Aural: Llamadas de Diálogo, Casos Reales o Testimonios */
+.vark-a-block,
+.speech-bubble {
+  background: var(--vark-a-bg);
+  border: 1px solid #ddd6fe;
+  border-left: 5px solid var(--vark-a-color);
+  border-radius: 6px;
+  padding: 1.15rem 1.4rem;
+  margin: 1.5rem 0;
+  position: relative;
+  color: #4c1d95;
+  page-break-inside: avoid;
+}
+
+.vark-a-block strong,
+.speech-bubble strong {
+  color: #3b0764;
+}
+
+/* [R] Read/Write: Tablas Formales y Listas de Glosario */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.92rem;
+  border: 1px solid var(--vb-border-strong);
+  border-radius: 6px;
+  overflow: hidden;
+  page-break-inside: avoid;
+}
+
+thead {
+  background: var(--vb-navy);
+  color: #ffffff;
+}
+
+thead th {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  border-bottom: 2px solid var(--vb-navy-light);
+}
+
+tbody tr {
+  border-bottom: 1px solid var(--vb-border);
+  transition: background-color 0.15s;
+}
+
+tbody tr:nth-child(even) {
+  background-color: var(--vb-surface);
+}
+
+tbody tr:hover {
+  background-color: var(--vb-surface-hover);
+}
+
+td {
+  padding: 0.7rem 1rem;
+  vertical-align: top;
+}
+
+td.num, th.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* [K] Kinesthetic: Pasos de Acción Ejecutables y Checklists */
+.vark-k-block {
+  background: var(--vark-k-bg);
+  border: 1px solid #a7f3d0;
+  border-left: 5px solid var(--vark-k-color);
+  border-radius: 6px;
+  padding: 1.25rem;
+  margin: 1.5rem 0;
+  page-break-inside: avoid;
+}
+
+.step-list {
+  list-style: none;
+  padding-left: 0;
+  counter-reset: step-counter;
+  margin: 1.5rem 0;
+}
+
+.step-list li {
+  position: relative;
+  padding-left: 3rem;
+  margin-bottom: 1.25rem;
+  page-break-inside: avoid;
+}
+
+.step-list li::before {
+  content: counter(step-counter);
+  counter-increment: step-counter;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2rem;
+  height: 2rem;
+  background: var(--vb-emerald);
+  color: #ffffff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+/* Checklists Interactivas de Terreno */
+ul.contains-task-list {
+  list-style: none;
+  padding-left: 0.5rem;
+}
+
+ul.contains-task-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+input[type="checkbox"] {
+  accent-color: var(--vb-emerald);
+  margin-top: 0.25rem;
+  transform: scale(1.15);
+}
+
+/* ─── Alertas Estandarizadas de Markdown (GitHub Flavored) ────────────────── */
+blockquote {
+  margin: 1.5rem 0;
+  padding: 0.9rem 1.25rem;
+  border-left: 5px solid var(--vb-slate-muted);
+  background: var(--vb-surface);
+  border-radius: 0 6px 6px 0;
+  color: var(--vb-slate);
+  page-break-inside: avoid;
+}
+
+blockquote > p:last-child {
+  margin-bottom: 0;
+}
+
+/* Extensiones de Alerta [!NOTE], [!TIP], [!IMPORTANT], [!WARNING], [!CAUTION] */
+blockquote:has(p:first-child:contains("[!NOTE]")),
+.alert-note {
+  border-left-color: var(--state-info);
+  background: #f0f9ff;
+}
+
+blockquote:has(p:first-child:contains("[!TIP]")),
+.alert-tip {
+  border-left-color: var(--state-success);
+  background: #f0fdf4;
+}
+
+blockquote:has(p:first-child:contains("[!IMPORTANT]")),
+.alert-important {
+  border-left-color: var(--vb-navy);
+  background: #f8fafc;
+}
+
+blockquote:has(p:first-child:contains("[!WARNING]")),
+.alert-warning {
+  border-left-color: var(--state-warning);
+  background: #fffbeb;
+}
+
+blockquote:has(p:first-child:contains("[!CAUTION]")),
+.alert-caution {
+  border-left-color: var(--state-danger);
+  background: #fef2f2;
+}
+
+/* ─── Bloques de Código y Sintaxis Técnica ───────────────────────────────── */
+code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background-color: var(--vb-surface-hover);
+  color: #b91c1c;
+  padding: 0.2em 0.4em;
+  border-radius: 4px;
+  border: 1px solid var(--vb-border);
+}
+
+pre {
+  background-color: #0f172a;
+  color: #f8fafc;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  padding: 1.2rem 1.4rem;
+  border-radius: 8px;
+  overflow-x: auto;
+  line-height: 1.55;
+  margin: 1.5rem 0;
+  border: 1px solid #1e293b;
+  page-break-inside: avoid;
+}
+
+pre code {
+  background-color: transparent;
+  color: inherit;
+  padding: 0;
+  border: none;
+  font-size: inherit;
+}
+
+/* ─── Diagramas Mermaid y Gráficos Visuales ──────────────────────────────── */
+.mermaid,
+div.mermaid {
+  background: #ffffff !important;
+  border: 1px solid var(--vb-border);
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+  display: flex;
+  justify-content: center;
+  box-shadow: 0 2px 8px -1px rgba(0, 0, 0, 0.05);
+  page-break-inside: avoid;
+}
+
+/* ─── Badges y Etiquetas de Estado ────────────────────────────────────────── */
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: baseline;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.badge-success { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+.badge-warning { background: #fef3c7; color: #b45309; border: 1px solid #fde68a; }
+.badge-danger  { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+.badge-info    { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; }
+.badge-navy    { background: #e2e8f0; color: #0f2744; border: 1px solid #cbd5e1; }
+
+/* ─── Pie de Página Formal y Paginación ───────────────────────────────────── */
+.doc-footer {
+  margin-top: 4rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--vb-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  color: var(--vb-slate-muted);
+}
+
+/* ═════════════════════════════════════════════════════════════════════════════
+   ESTILOS ESPECÍFICOS DE IMPRESIÓN Y EXPORTACIÓN A PDF (@media print)
+   ═════════════════════════════════════════════════════════════════════════════ */
+@page {
+  size: A4 portrait;
+  margin: 20mm 15mm 20mm 15mm;
+
+  @top-left {
+    content: "Agrícola AgrÃ­cola Demo SpA";
+    font-size: 8pt;
+    font-family: sans-serif;
+    color: #64748b;
+  }
+
+  @top-right {
+    content: "Documento Técnico Oficial";
+    font-size: 8pt;
+    font-family: sans-serif;
+    color: #64748b;
+  }
+
+  @bottom-center {
+    content: "Página " counter(page) " de " counter(pages);
+    font-size: 8pt;
+    font-family: sans-serif;
+    color: #64748b;
+  }
+}
+
+@media print {
+  /* Forzar fondos y colores exactos en la impresión */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body {
+    background-color: #ffffff;
+    font-size: 11pt;
+    color: #0f172a;
+  }
+
+  .document-container,
+  .markdown-body,
+  article {
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+  }
+
+  /* Portada ocupa exactamente la primera página */
+  .doc-cover {
+    min-height: 90vh;
+    page-break-after: always;
+  }
+
+  /* Control de quiebres de página */
+  h1, h2, h3, h4 {
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+  h1 {
+    page-break-before: always;
+    break-before: always;
+  }
+
+  .doc-cover h1,
+  h1:first-of-type {
+    page-break-before: avoid;
+    break-before: avoid;
+  }
+
+  table,
+  pre,
+  blockquote,
+  .feynman-box,
+  .vark-v-block,
+  .vark-a-block,
+  .vark-k-block,
+  .kpi-grid,
+  .kpi-card,
+  .mermaid,
+  img {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  /* Enlaces impresos limpios */
+  a {
+    color: #0f2744 !important;
+    text-decoration: none !important;
+    border-bottom: none !important;
+  }
+
+  /* Ocultar elementos irrelevantes en la impresión */
+  .no-print,
+  .btn-print,
+  nav,
+  header.toolbar {
+    display: none !important;
+  }
+}
+
+
+    /* Barra Superior Flotante para Acciones Rápidas (Oculta al Imprimir) */
+    .top-action-bar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: #0f2744;
+      color: #ffffff;
+      padding: 0.65rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .top-action-bar-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .top-action-btns {
+      display: flex;
+      gap: 0.75rem;
+    }
+    .btn-action {
+      background: #10b981;
+      color: #ffffff;
+      border: none;
+      padding: 0.4rem 0.9rem;
+      border-radius: 4px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: background 0.15s ease-in-out;
+    }
+    .btn-action:hover {
+      background: #059669;
+    }
+    .btn-word {
+      background: #2563eb;
+    }
+    .btn-word:hover {
+      background: #1d4ed8;
+    }
+    @media print {
+      .top-action-bar {
+        display: none !important;
+      }
+    }
+  </style>
+
+  <!-- Bibliotecas de Renderizado: Marked (Markdown) + Mermaid (Diagramas) + KaTeX (Fórmulas) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/marked@9.1.2/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+</head>
+<body>
+
+  <!-- Barra de Herramientas de Exportación -->
+  <div class="top-action-bar no-print">
+    <div class="top-action-bar-title">
+      <span>🌱 ERP Agrícola Cosecha &amp; Gestión</span>
+      <span style="opacity:0.5;">|</span>
+      <span>📋 Estándar Corporativo de Ciclo de Vida de Desarrollo de Software (SDLC)</span>
+    </div>
+    <div class="top-action-btns">
+      <button class="btn-action btn-word" onclick="copyForWord()">📋 Copiar para Word</button>
+      <button class="btn-action" onclick="window.print()">🖨️ Guardar como PDF / Imprimir</button>
+    </div>
+  </div>
+
+  <main class="document-container">
+    <article id="doc-render-target" class="markdown-body">
+      <!-- El contenido formateado se inyecta dinámicamente aquí -->
+      <p style="text-align:center; padding:2rem; color:#64748b;">Cargando y renderizando documento formal...</p>
+    </article>
+  </main>
+
+  <script>
+    // Inicializar Mermaid para diagramas de flujo y arquitectura
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: 'neutral',
+      fontFamily: 'Plus Jakarta Sans, sans-serif'
+    });
+
+    const rawMarkdown = "# \ud83d\udccb Est\u00e1ndar Corporativo de Ciclo de Vida de Desarrollo de Software (SDLC)\n## Marco de Ingenier\u00eda, Buenas Pr\u00e1cticas y Calidad Continua\n### Agr\u00edcola AgrÃ­cola Demo SpA (RUT 76.000.000-0)\n\n---\n\n## 1. Prop\u00f3sito y Alcance\n\nEste est\u00e1ndar define el marco integral del **Ciclo de Vida de Desarrollo de Software Seguro (Secure SDLC / SSDLC)** para el ERP web de **Agr\u00edcola AgrÃ­cola Demo SpA**.\n\nSu cumplimiento es **obligatorio** para todos los desarrolladores humanos, agentes aut\u00f3nomos de Inteligencia Artificial, auditores y mantenedores de la plataforma. Ning\u00fan cambio de c\u00f3digo, migraci\u00f3n, refactorizaci\u00f3n o despliegue ser\u00e1 aceptado en el repositorio si no cumple rigurosamente con los lineamientos, compuertas de calidad (Quality Gates) y verificaciones descritas en este documento.\n\n---\n\n## 2. Mapa Integral del Ciclo de Vida (SDLC Workflow)\n\nEl ciclo de vida del software en AgrÃ­cola ERP sigue un flujo estructurado de 7 fases interconectadas:\n\n```mermaid\nflowchart TD\n    subgraph F1[\"Fase 1: Requerimientos\"]\n        Req[\"Historias de Usuario & Criterios Aceptaci\u00f3n<br>(docs/01_ERS, docs/08_HISTORIAS)\"]\n    end\n\n    subgraph F2[\"Fase 2: Arquitectura & Dise\u00f1o\"]\n        Arch[\"Modelo C4, ADRs & Esquema 3FN<br>(docs/02_ADR, docs/03_ARQ, docs/04_MODELO)\"]\n    end\n\n    subgraph F3[\"Fase 3: Construcci\u00f3n & Clean Code\"]\n        Code[\"PHP 8.4 + CI4 + Strict Types<br>PSR-12 + Cero Mocks en Prod\"]\n    end\n\n    subgraph F4[\"Fase 4: Testing & Aislamiento QA\"]\n        Tests[\"PHPUnit 10+ (Unit + Integ + E2E)<br>DB Aislada agricola_erp_tests\"]\n    end\n\n    subgraph F5[\"Fase 5: Inspecci\u00f3n & SonarQube\"]\n        Sonar[\"SonarQube Local / Servidor MCP<br>Quality Gate Cero Bloqueantes\"]\n    end\n\n    subgraph F6[\"Fase 6: CI/CD & Despliegue\"]\n        CICD[\"GitHub Actions + Runner PC1<br>Respaldo L\u00f3gico + Deploy Manual\"]\n    end\n\n    subgraph F7[\"Fase 7: Auditor\u00eda & Operaci\u00f3n\"]\n        Audit[\"Logs Inmutables PostgreSQL<br>docs/11_CHANGELOG\"]\n    end\n\n    Req --> Arch --> Code --> Tests --> Sonar --> CICD --> Audit\n```\n\n---\n\n## 3. Fases Detalladas del SDLC\n\n### Fase 1: An\u00e1lisis de Requerimientos y Modelado de Negocio\n* **Entrada:** Necesidades de la operaci\u00f3n agr\u00edcola (cosecha por kilo, jornal, trato, cuadrillas, choferes/furgones, adelantos y liquidaciones).\n* **Est\u00e1ndar:**\n  1. Todo requerimiento debe formalizarse en una Historia de Usuario con criterios de aceptaci\u00f3n `Dado / Cuando / Entonces` en [`docs/08_HISTORIAS_DE_USUARIO_MVP.md`](file:///C:/Users/Seiketsu_Yamigiri/Desktop/agricola_erp/docs/08_HISTORIAS_DE_USUARIO_MVP.md).\n  2. Alineaci\u00f3n con las especificaciones del sistema en [`docs/01_ERS_ESPECIFICACION_REQUERIMIENTOS_SOFTWARE.md`](file:///C:/Users/Seiketsu_Yamigiri/Desktop/agricola_erp/docs/01_ERS_ESPECIFICACION_REQUERIMIENTOS_SOFTWARE.md).\n  3. Prohibido codificar funcionalidades sin requerimiento trazable.\n\n### Fase 2: Dise\u00f1o de Arquitectura y Base de Datos\n* **Est\u00e1ndar:**\n  1. Las decisiones arquitect\u00f3nicas de impacto (framework, base de datos, motor de reportes, estrategia de importaci\u00f3n) deben registrarse como un ADR en [`docs/02_ADR_REGISTRO_DECISIONES_ARQUITECTURA.md`](file:///C:/Users/Seiketsu_Yamigiri/Desktop/agricola_erp/docs/02_ADR_REGISTRO_DECISIONES_ARQUITECTURA.md).\n  2. La arquitectura debe respetar el Modelo C4 documentado en [`docs/03_ARQUITECTURA_Y_DISENO_SISTEMA.md`](file:///C:/Users/Seiketsu_Yamigiri/Desktop/agricola_erp/docs/03_ARQUITECTURA_Y_DISENO_SISTEMA.md).\n  3. Todo cambio en el esquema de PostgreSQL 16 debe mantener la Tercera Forma Normal (3FN), claves for\u00e1neas expl\u00edcitas con integridad referencial, \u00edndices de alto rendimiento y actualizarse en [`docs/04_DICCIONARIO_DATOS_Y_MODELO_3FN.md`](file:///C:/Users/Seiketsu_Yamigiri/Desktop/agricola_erp/docs/04_DICCIONARIO_DATOS_Y_MODELO_3FN.md).\n\n### Fase 3: Codificaci\u00f3n Limpia y Est\u00e1ndares de Implementaci\u00f3n\n* **Est\u00e1ndar:**\n  1. **PHP 8.4 Estricto:** Todo archivo PHP debe iniciar con `<?php declare(strict_types=1);`.\n  2. **PSR-12:** Cumplimiento estricto del est\u00e1ndar de formateo de c\u00f3digo PSR-12.\n  3. **Cero Datos Est\u00e1ticos / Hardcodeados:**\n     * Prohibido introducir RUTs ficticios, nombres fijos (ej. `\"FRANCO MORAGA\"`, `\"Juan P\u00e9rez\"`), valores inventados de kilos (`100.0 + ($index % 5) * 5.5`), o tarifas quemadas en controladores, modelos o vistas.\n     * Toda tarifa, trabajador, cuadrilla, chofer o par\u00e1metro debe provenir de la base de datos o de la configuraci\u00f3n del sistema.\n  4. **Atomicidad Transaccional:**\n     * Cualquier operaci\u00f3n que afecte m\u00faltiples tablas o registros masivos (ej. importaci\u00f3n de planillas, registro de cuadrillas, liquidaciones) DEBE ejecutarse dentro de una transacci\u00f3n con bloque `try-catch`:\n       ```php\n       $db = \\Config\\Database::connect();\n       $db->transBegin();\n       try {\n           // Operaciones SQL / Modelo\n           if ($db->transStatus() === false) {\n               $db->transRollback();\n               throw new \\RuntimeException('Fallo en la transacci\u00f3n de base de datos.');\n           }\n           $db->transCommit();\n       } catch (\\Throwable $e) {\n           $db->transRollback();\n           log_message('error', $e->getMessage());\n           throw $e;\n       }\n       ```\n  5. **Manejo de Moneda y N\u00fameros:** Los c\u00e1lculos de kilos usan precisi\u00f3n `DECIMAL(10,2)` y los montos monetarios CLP se redondean a enteros (`ROUND()`) sin centavos en las liquidaciones finales, de acuerdo con la normativa tributaria chilena.\n\n### Fase 4: Aseguramiento de Calidad y Pruebas Automatizadas (QA)\n* **Est\u00e1ndar:**\n  1. **Aislamiento Estricto de Entornos:**\n     * La base de datos operativa `agricola_erp` **NUNCA** debe ser tocada por la suite de pruebas.\n     * Las pruebas se ejecutan exclusivamente contra la base de datos `agricola_erp_tests` configurada en [`phpunit.xml.dist`](file:///C:/Users/Seiketsu_Yamigiri/Desktop/agricola_erp/phpunit.xml.dist).\n  2. **Regla de Cero Fallos:** La suite completa de PHPUnit debe pasar al 100% (cero errores, cero fallos) antes de cualquier commit o merge.\n  3. **Pir\u00e1mide de Pruebas:**\n     * **Unitarias:** Verificaci\u00f3n exhaustiva de librer\u00edas de c\u00e1lculo matem\u00e1tico (`LiquidacionCalculador`, `PlanillaParser`, `RutHelper`).\n     * **Integraci\u00f3n:** Pruebas de repositorios, modelos, migraciones y transacciones de base de datos.\n     * **Seguridad y Casos Borde:** RUTs inv\u00e1lidos, adelantos superiores al l\u00edquido, trabajadores inactivos, cosechas sin tarifa.\n  4. Documentado en [`docs/05_PLAN_DE_PRUEBAS_Y_CONTROL_CALIDAD.md`](file:///C:/Users/Seiketsu_Yamigiri/Desktop/agricola_erp/docs/05_PLAN_DE_PRUEBAS_Y_CONTROL_CALIDAD.md).\n\n### Fase 5: An\u00e1lisis Est\u00e1tico de C\u00f3digo y Quality Gates (SonarQube)\n* **Est\u00e1ndar:**\n  1. **Servidor SonarQube:** Conexi\u00f3n local a `http://localhost:9000` asistida por el servidor MCP `sonarsource/sonarqube-mcp`.\n  2. **Compuerta de Calidad (Quality Gate Obligatorio):**\n     * **Bugs:** 0 bugs bloqueantes, 0 bugs cr\u00edticos.\n     * **Vulnerabilidades:** 0 vulnerabilidades de seguridad (OWASP Top 10).\n     * **Security Hotspots:** 100% revisados y justificados.\n     * **Deuda T\u00e9cnica (Technical Debt Ratio):** Inferior al 5%.\n     * **Duplicaci\u00f3n de C\u00f3digo:** Menor al 3%.\n     * **Cobertura de C\u00f3digo en C\u00f3digo Nuevo:** M\u00ednimo 80%.\n\n### Fase 6: Integraci\u00f3n y Despliegue Continuo (CI/CD)\n* **Est\u00e1ndar:**\n  1. **Aislamiento CI en la Nube:** Las validaciones de CI se ejecutan en GitHub Actions (`ubuntu-latest`) con base de datos ef\u00edmera.\n  2. **Despliegues Controlados:**\n     * Prohibido el despliegue autom\u00e1tico con un simple `push`.\n     * El despliegue a producci\u00f3n (PC1) se ejecuta mediante `workflow_dispatch` con confirmaci\u00f3n manual `DESPLEGAR`.\n  3. **Respaldo Preventivo Obligatorio:** Antes de aplicar cualquier cambio en PC1, el runner ejecuta un `pg_dump` con hash SHA-256 verificado.\n  4. **Protecci\u00f3n de Vol\u00famenes:** Prohibido el uso de `docker compose down -v` en servidores de producci\u00f3n o pruebas.\n  5. Documentado en [`docs/CI_CD.md`](file:///C:/Users/Seiketsu_Yamigiri/Desktop/agricola_erp/docs/CI_CD.md).\n\n### Fase 7: Seguridad, Operaci\u00f3n y Auditor\u00eda\n* **Est\u00e1ndar:**\n  1. **DevSecOps y OWASP Top 10:**\n     * Todas las consultas SQL deben usar Query Binding / Prepared Statements de CodeIgniter 4 (inmunidad contra SQLi).\n     * Todas las salidas renderizadas en vistas deben pasar por la funci\u00f3n de escape `<?= esc($variable) ?>` (inmunidad contra XSS).\n     * Toda petici\u00f3n POST/PUT debe validar el token anti-CSRF.\n     * Validaci\u00f3n de RUT chileno mediante algoritmo M\u00f3dulo 11 tanto en cliente (JavaScript) como en servidor (PHP).\n  2. **Auditor\u00eda Inmutable:** Cada modificaci\u00f3n de tarifas, anulaci\u00f3n de registros, importaci\u00f3n de planillas o emisi\u00f3n de liquidaci\u00f3n debe registrar un evento en la tabla `auditoria_logs` con IP, usuario y timestamp.\n  3. Documentado en [`docs/09_GUIA_DE_SEGURIDAD_Y_DESARROLLO_SEGURO.md`](file:///C:/Users/Seiketsu_Yamigiri/Desktop/agricola_erp/docs/09_GUIA_DE_SEGURIDAD_Y_DESARROLLO_SEGURO.md) y [`docs/10_GUIA_BASE_DE_DATOS_MIGRACIONES_Y_BACKUP.md`](file:///C:/Users/Seiketsu_Yamigiri/Desktop/agricola_erp/docs/10_GUIA_BASE_DE_DATOS_MIGRACIONES_Y_BACKUP.md).\n\n---\n\n## 4. Estrategia de Ramas y Convenciones Git (Git Workflow)\n\n```mermaid\ngitGraph\n    commit id: \"v1.0.0\"\n    branch develop\n    checkout develop\n    commit id: \"chore: init develop\"\n    branch feature/nueva-tarifa\n    checkout feature/nueva-tarifa\n    commit id: \"feat(tarifas): agregar vigencia temporal\"\n    commit id: \"test(tarifas): pruebas unitarias de traslape\"\n    checkout develop\n    merge feature/nueva-tarifa\n    branch fix/rut-validador\n    checkout fix/rut-validador\n    commit id: \"fix(rut): soportar guion con espacios\"\n    checkout develop\n    merge fix/rut-validador\n    checkout main\n    merge develop id: \"release: v1.1.0\" tag: \"v1.1.0\"\n```\n\n### Reglas de Ramas:\n1. **`main`:** Rama protegida de producci\u00f3n. Solo recibe merges validados de `develop` o hotfixes cr\u00edticos. Cada merge a `main` genera un tag de versi\u00f3n (`vX.Y.Z`).\n2. **`develop`:** Rama principal de integraci\u00f3n y desarrollo activo. Todos los PRs y commits cotidianos convergen aqu\u00ed.\n3. **`feature/<nombre>`:** Ramas para nuevas funcionalidades derivadas de `develop`.\n4. **`fix/<nombre>`:** Ramas para correcci\u00f3n de bugs derivadas de `develop`.\n5. **`hotfix/<nombre>`:** Ramas urgentes derivadas directamente de `main`.\n\n### Convenci\u00f3n de Commits (Conventional Commits):\nTodo mensaje de commit debe seguir la estructura:\n`<tipo>(<\u00e1mbito opcional>): <descripci\u00f3n imperativa en min\u00fasculas>`\n\n* `feat:` Nueva funcionalidad para el usuario.\n* `fix:` Correcci\u00f3n de un defecto o bug.\n* `refactor:` Modificaci\u00f3n de c\u00f3digo sin alterar comportamiento externo.\n* `test:` Adici\u00f3n o correcci\u00f3n de pruebas automatizadas.\n* `docs:` Cambios o creaci\u00f3n de documentaci\u00f3n.\n* `chore:` Mantenimiento de configuraci\u00f3n, dependencias o tooling.\n* `perf:` Mejoras de rendimiento o consultas SQL.\n\n---\n\n## 5. Matriz de Conexiones Documentales del SDLC\n\n| Fase SDLC | Documento de Referencia | Prop\u00f3sito |\n| :--- | :--- | :--- |\n| **01. Requerimientos** | [`docs/01_ERS_ESPECIFICACION_REQUERIMIENTOS_SOFTWARE.md`](file:///C:/Users/Seiketsu_Yamigiri/Desktop/agricola_erp/docs/01_ERS_ESPECIFICACION_REQUERIMIENTOS_SOFTWARE.md) | Especificaci\u00f3n de casos de uso y reglas de negocio. |\n| **01. Historias** | [`docs/08_HISTORIAS_DE_USUARIO_MVP.md`](file:///C:/Users/Seiketsu_Yamigiri/Desktop/agricola_erp/docs/08_HISTORIAS_DE_USUARIO_MVP.md) | Historias de usuario \u00e1giles con criterios Gherkin. |\n| **02. Arquitectura** | [`docs/02_ADR_REGISTRO_DECISIONES_ARQUITECTURA.md`](file:///C:/Users/Seiketsu_Yamigiri/Desktop/agricola_erp/docs/02_ADR_REGISTRO_DECISIONES_ARQUITECTURA.md) | Historial de decisiones arquitect\u00f3nicas. |\n| **02. Dise\u00f1o C4** | [`docs/03_ARQUITECTURA_Y_DISENO_SISTEMA.md`](file:///C:/Users/Seiketsu_Yamigiri/Desktop/agricola_erp/docs/03_ARQUITECTURA_Y_DISENO_SISTEMA.md) | Diagramas Contexto, Contenedor, Componente y C\u00f3digo. |\n| **02. Datos 3FN** | [`docs/04_DICCIONARIO_DATOS_Y_MODELO_3FN.md`](file:///C:/Users/Seiketsu_Yamigiri/Desktop/agricola_erp/docs/04_DICCIONARIO_DATOS_Y_MODELO_3FN.md) | Diccionario de datos, tipos y restricciones 3FN. |\n| **04. Calidad QA** | [`docs/05_PLAN_DE_PRUEBAS_Y_CONTROL_CALIDAD.md`](file:///C:/Users/Seiketsu_Yamigiri/Desktop/agricola_erp/docs/05_PLAN_DE_PRUEBAS_Y_CONTROL_CALIDAD.md) | Estrategia de pruebas, or\u00e1culos y casos borde. |\n| **05. Despliegue** | [`docs/06_GUIA_DESPLIEGUE_DOCKER_Y_OPERACION_MULTI_PC.md`](file:///C:/Users/Seiketsu_Yamigiri/Desktop/agricola_erp/docs/06_GUIA_DESPLIEGUE_DOCKER_Y_OPERACION_MULTI_PC.md) | Manual de despliegue en PC1 y operaci\u00f3n multi-PC. |\n| **05. Operaci\u00f3n** | [`docs/07_MANUAL_DE_USUARIO_Y_OPERACION_TERRENO.md`](file:///C:/Users/Seiketsu_Yamigiri/Desktop/agricola_erp/docs/07_MANUAL_DE_USUARIO_Y_OPERACION_TERRENO.md) | Manual de uso para supervisores y digitadores. |\n| **06. Seguridad** | [`docs/09_GUIA_DE_SEGURIDAD_Y_DESARROLLO_SEGURO.md`](file:///C:/Users/Seiketsu_Yamigiri/Desktop/agricola_erp/docs/09_GUIA_DE_SEGURIDAD_Y_DESARROLLO_SEGURO.md) | Hardening, sanitizaci\u00f3n, roles y OWASP Top 10. |\n| **06. Base de Datos** | [`docs/10_GUIA_BASE_DE_DATOS_MIGRACIONES_Y_BACKUP.md`](file:///C:/Users/Seiketsu_Yamigiri/Desktop/agricola_erp/docs/10_GUIA_BASE_DE_DATOS_MIGRACIONES_Y_BACKUP.md) | Gu\u00eda de migraciones Spark, pg_dump y restauraci\u00f3n. |\n| **07. Trazabilidad** | [`docs/11_REGISTRO_DE_CAMBIOS_CHANGELOG.md`](file:///C:/Users/Seiketsu_Yamigiri/Desktop/agricola_erp/docs/11_REGISTRO_DE_CAMBIOS_CHANGELOG.md) | Registro hist\u00f3rico de cambios y versiones (Keep a Changelog). |\n| **07. CI/CD** | [`docs/CI_CD.md`](file:///C:/Users/Seiketsu_Yamigiri/Desktop/agricola_erp/docs/CI_CD.md) | Arquitectura y directrices de CI/CD para PC1 y GitHub. |\n\n---\n\n## 6. Lista de Verificaci\u00f3n Previa a Merge (Definition of Done - DoD)\n\nAntes de considerar una tarea terminada o fusionar una rama en `develop` o `main`:\n\n* [ ] El c\u00f3digo cumple el est\u00e1ndar PSR-12 y usa `declare(strict_types=1);`.\n* [ ] No existen datos est\u00e1ticos, mocks ni valores simulados en el c\u00f3digo de producci\u00f3n.\n* [ ] Todas las consultas SQL usan par\u00e1metros vinculados y todas las vistas escapan salidas con `esc()`.\n* [ ] Las migraciones de base de datos son reversibles y respetan 3FN.\n* [ ] El 100% de las pruebas automatizadas en `agricola_erp_tests` pasan sin fallas (`./vendor/bin/phpunit`).\n* [ ] El an\u00e1lisis en SonarQube cumple el Quality Gate (0 bugs cr\u00edticos, 0 vulnerabilidades, deuda t\u00e9cnica < 5%).\n* [ ] La documentaci\u00f3n afectada ha sido actualizada (diagramas, ERS, diccionario de datos o changelog).\n";
+
+    document.addEventListener("DOMContentLoaded", function() {
+      const target = document.getElementById("doc-render-target");
+      
+      // Configurar marcado seguro de Markdown
+      marked.setOptions({
+        gfm: true,
+        breaks: false,
+        headerIds: true
+      });
+
+      // Preprocesar diagramas Mermaid en bloques de código
+      let processed = rawMarkdown.replace(/```mermaid([\s\S]*?)```/g, function(match, code) {
+        return '<div class="mermaid">' + code.trim() + '</div>';
+      });
+
+      // Preprocesar fórmulas LaTeX KaTeX $$ ... $$ y $ ... $
+      processed = processed.replace(/\$\$([\s\S]*?)\$\$/g, function(match, math) {
+        try {
+          return '<div style="text-align:center; margin:1rem 0;">' + katex.renderToString(math.trim(), { displayMode: true }) + '</div>';
+        } catch(e) {
+          return match;
+        }
+      });
+      processed = processed.replace(/\$([^$\n]+)\$/g, function(match, math) {
+        try {
+          return katex.renderToString(math.trim(), { displayMode: false });
+        } catch(e) {
+          return match;
+        }
+      });
+
+      // Renderizar a HTML
+      target.innerHTML = marked.parse(processed);
+
+      // Post-procesar alertas estilo GitHub [!NOTE], [!TIP], etc.
+      const blockquotes = target.querySelectorAll("blockquote");
+      blockquotes.forEach(bq => {
+        const text = bq.innerHTML;
+        if (text.includes("[!NOTE]")) {
+          bq.classList.add("alert-note");
+          bq.innerHTML = text.replace("[!NOTE]", "<strong>ℹ️ NOTA:</strong>");
+        } else if (text.includes("[!TIP]")) {
+          bq.classList.add("alert-tip");
+          bq.innerHTML = text.replace("[!TIP]", "<strong>💡 CONSEJO PRÁCTICO:</strong>");
+        } else if (text.includes("[!IMPORTANT]")) {
+          bq.classList.add("alert-important");
+          bq.innerHTML = text.replace("[!IMPORTANT]", "<strong>📌 IMPORTANTE:</strong>");
+        } else if (text.includes("[!WARNING]")) {
+          bq.classList.add("alert-warning");
+          bq.innerHTML = text.replace("[!WARNING]", "<strong>⚠️ ADVERTENCIA:</strong>");
+        } else if (text.includes("[!CAUTION]")) {
+          bq.classList.add("alert-caution");
+          bq.innerHTML = text.replace("[!CAUTION]", "<strong>🛑 PRECAUCIÓN:</strong>");
+        }
+      });
+
+      // Renderizar Mermaid
+      setTimeout(() => {
+        mermaid.run();
+      }, 100);
+    });
+
+    // Función para copiar con formato enriquecido directo a Microsoft Word
+    function copyForWord() {
+      const target = document.getElementById("doc-render-target");
+      const htmlContent = target.innerHTML;
+      
+      const blob = new Blob([htmlContent], { type: 'text/html' });
+      const textBlob = new Blob([target.innerText], { type: 'text/plain' });
+
+      if (navigator.clipboard && window.ClipboardItem) {
+        const item = new ClipboardItem({
+          'text/html': blob,
+          'text/plain': textBlob
+        });
+        navigator.clipboard.write([item]).then(() => {
+          alert("¡Copiado con éxito! Ahora abre Microsoft Word y presiona Ctrl + V para pegar con diseño completo, tablas y colores.");
+        }).catch(err => {
+          console.error("Error al copiar al portapapeles: ", err);
+          fallbackCopy();
+        });
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    function fallbackCopy() {
+      const target = document.getElementById("doc-render-target");
+      const range = document.createRange();
+      range.selectNode(target);
+      window.getSelection().removeAllRanges();
+      window.getSelection().addRange(range);
+      document.execCommand("copy");
+      window.getSelection().removeAllRanges();
+      alert("¡Contenido seleccionado y copiado! Puedes pegarlo en Word con Ctrl + V.");
+    }
+  </script>
+</body>
+</html>

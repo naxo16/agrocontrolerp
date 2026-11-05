@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📄 Plantilla Maestra: Documento Técnico / Operativo Formal — ERP Agrícola</title>
+  
+  <!-- Estilos VARK + Feynman Integrados -->
+  <style>
+/**
+ * ═════════════════════════════════════════════════════════════════════════════
+ * Plantilla CSS Formal para Documentos Técnicos y Ejecutivos
+ * Estilo Metodológico: VARK (Visual, Aural, Read/Write, Kinesthetic) + Feynman
+ * Agrícola AgrÃ­cola Demo SpA
+ * ═════════════════════════════════════════════════════════════════════════════
+ * Diseñado para exportación impecable a PDF (A4), HTML y compatibilidad Word.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+/* ─── Variables de Diseño y Paleta Corporativa ────────────────────────────── */
+:root {
+  /* Identidad Corporativa AgrÃ­cola ERP */
+  --vb-navy: #0f2744;
+  --vb-navy-light: #1e3a8a;
+  --vb-emerald: #047857;
+  --vb-emerald-light: #10b981;
+  --vb-slate: #334155;
+  --vb-slate-muted: #64748b;
+  --vb-bg-main: #ffffff;
+  --vb-surface: #f8fafc;
+  --vb-surface-hover: #f1f5f9;
+  --vb-border: #e2e8f0;
+  --vb-border-strong: #cbd5e1;
+
+  /* Metodología Feynman (Claridad, Analogías e Intuición) */
+  --feynman-bg: #fffbeb;
+  --feynman-border: #f59e0b;
+  --feynman-title: #92400e;
+  --feynman-text: #78350f;
+
+  /* Metodología VARK (Canales de Aprendizaje) */
+  --vark-v-color: #2563eb;      /* Visual (Diagramas / Gráficos) */
+  --vark-v-bg: #eff6ff;
+  --vark-a-color: #7c3aed;      /* Aural (Diálogos / Citas Verbales) */
+  --vark-a-bg: #f5f3ff;
+  --vark-r-color: #0284c7;      /* Read/Write (Tablas / Definiciones) */
+  --vark-r-bg: #f0f9ff;
+  --vark-k-color: #059669;      /* Kinesthetic (Paso a Paso / Práctica) */
+  --vark-k-bg: #ecfdf5;
+
+  /* Estados y Severidad */
+  --state-success: #16a34a;
+  --state-warning: #d97706;
+  --state-danger: #dc2626;
+  --state-info: #0284c7;
+
+  /* Tipografía */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', Menlo, Monaco, Consolas, monospace;
+}
+
+/* ─── Reset y Configuración Base del Documento ───────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--vb-slate);
+  background-color: var(--vb-surface);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  margin: 0;
+  padding: 0;
+  background-color: var(--vb-surface);
+}
+
+/* Contenedor tipo documento A4 en pantalla */
+.document-container,
+.markdown-body,
+article {
+  max-width: 860px;
+  margin: 2rem auto;
+  padding: 3.5rem 4rem;
+  background-color: var(--vb-bg-main);
+  border: 1px solid var(--vb-border);
+  border-radius: 8px;
+  box-shadow: 0 4px 20px -2px rgba(15, 39, 68, 0.08);
+}
+
+/* ─── Portada Formal (Cover Page Ejecutiva) ────────────────────────────────── */
+.doc-cover {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 800px;
+  padding: 3rem 0;
+  border-bottom: 2px solid var(--vb-border);
+  margin-bottom: 3rem;
+  page-break-after: always;
+}
+
+.doc-cover-header {
+  border-left: 6px solid var(--vb-emerald);
+  padding-left: 1.5rem;
+}
+
+.doc-cover-badge {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--vb-emerald);
+  background: var(--vark-k-bg);
+  padding: 0.35rem 0.85rem;
+  border-radius: 9999px;
+  border: 1px solid var(--vb-emerald-light);
+  margin-bottom: 1rem;
+}
+
+.doc-cover-title {
+  font-size: 2.6rem;
+  font-weight: 800;
+  color: var(--vb-navy);
+  line-height: 1.2;
+  margin: 0.5rem 0;
+}
+
+.doc-cover-subtitle {
+  font-size: 1.35rem;
+  font-weight: 400;
+  color: var(--vb-slate-muted);
+  margin: 0.5rem 0 0 0;
+}
+
+.doc-cover-meta {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  padding: 1.75rem;
+  background: var(--vb-surface);
+  border: 1px solid var(--vb-border);
+  border-radius: 8px;
+  margin-top: 4rem;
+}
+
+.doc-cover-meta-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.doc-cover-meta-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--vb-slate-muted);
+}
+
+.doc-cover-meta-value {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--vb-navy);
+  margin-top: 0.2rem;
+}
+
+/* ─── Jerarquía de Encabezados (Tipografía Ejecutiva) ─────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--vb-navy);
+  font-weight: 700;
+  line-height: 1.3;
+  margin-top: 2.2rem;
+  margin-bottom: 0.8rem;
+  page-break-after: avoid;
+}
+
+h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  border-bottom: 2px solid var(--vb-navy);
+  padding-bottom: 0.5rem;
+  margin-top: 1rem;
+}
+
+h2 {
+  font-size: 1.45rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--vb-border);
+  padding-bottom: 0.4rem;
+}
+
+h2::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 1.15em;
+  background: var(--vb-emerald);
+  border-radius: 2px;
+}
+
+h3 {
+  font-size: 1.2rem;
+  color: var(--vb-slate);
+}
+
+h4 {
+  font-size: 1.05rem;
+  color: var(--vb-slate);
+}
+
+p {
+  margin-top: 0;
+  margin-bottom: 1.1rem;
+}
+
+strong {
+  font-weight: 700;
+  color: var(--vb-navy);
+}
+
+hr {
+  border: 0;
+  height: 1px;
+  background: var(--vb-border);
+  margin: 2.5rem 0;
+}
+
+/* ─── Enlaces e Hipervínculos ────────────────────────────────────────────── */
+a {
+  color: var(--vb-navy-light);
+  text-decoration: none;
+  font-weight: 500;
+  border-bottom: 1px dotted var(--vb-navy-light);
+  transition: all 0.15s ease-in-out;
+}
+
+a:hover {
+  color: var(--vb-emerald);
+  border-bottom-style: solid;
+}
+
+/* ─── 💡 COMPONENTES FEYNMAN (Intuición y Simplificación) ─────────────────── */
+/* Caja principal de Intuición Feynman */
+.feynman-box,
+div.feynman {
+  background: var(--feynman-bg);
+  border: 1px solid var(--feynman-border);
+  border-left: 6px solid var(--feynman-border);
+  border-radius: 6px;
+  padding: 1.25rem 1.5rem;
+  margin: 1.5rem 0;
+  color: var(--feynman-text);
+  page-break-inside: avoid;
+}
+
+.feynman-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--feynman-title);
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.feynman-title::before {
+  content: "💡";
+  font-size: 1.25rem;
+}
+
+/* Analogía Feynman (Traducir a la vida cotidiana) */
+.feynman-analogy {
+  background: #fdf4ff;
+  border-left: 5px solid #d946ef;
+  border-radius: 4px;
+  padding: 1rem 1.25rem;
+  margin: 1.25rem 0;
+  color: #701a75;
+  font-style: italic;
+  page-break-inside: avoid;
+}
+
+.feynman-analogy strong {
+  font-style: normal;
+  color: #86198f;
+}
+
+/* ─── 🎯 COMPONENTES VARK (Canales de Comprensión) ────────────────────────── */
+
+/* [V] Visual: Tarjetas de Resumen & Cuadrícula de Métricas */
+.vark-v-block {
+  background: var(--vark-v-bg);
+  border: 1px solid #bfdbfe;
+  border-left: 5px solid var(--vark-v-color);
+  border-radius: 6px;
+  padding: 1.25rem;
+  margin: 1.5rem 0;
+  page-break-inside: avoid;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+  page-break-inside: avoid;
+}
+
+.kpi-card {
+  background: var(--vb-surface);
+  border: 1px solid var(--vb-border);
+  border-top: 4px solid var(--vb-emerald);
+  border-radius: 6px;
+  padding: 1.1rem;
+  text-align: center;
+}
+
+.kpi-number {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--vb-navy);
+  line-height: 1.1;
+  margin: 0.3rem 0;
+}
+
+.kpi-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--vb-slate-muted);
+  letter-spacing: 0.05em;
+}
+
+/* [A] Aural: Llamadas de Diálogo, Casos Reales o Testimonios */
+.vark-a-block,
+.speech-bubble {
+  background: var(--vark-a-bg);
+  border: 1px solid #ddd6fe;
+  border-left: 5px solid var(--vark-a-color);
+  border-radius: 6px;
+  padding: 1.15rem 1.4rem;
+  margin: 1.5rem 0;
+  position: relative;
+  color: #4c1d95;
+  page-break-inside: avoid;
+}
+
+.vark-a-block strong,
+.speech-bubble strong {
+  color: #3b0764;
+}
+
+/* [R] Read/Write: Tablas Formales y Listas de Glosario */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.92rem;
+  border: 1px solid var(--vb-border-strong);
+  border-radius: 6px;
+  overflow: hidden;
+  page-break-inside: avoid;
+}
+
+thead {
+  background: var(--vb-navy);
+  color: #ffffff;
+}
+
+thead th {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  border-bottom: 2px solid var(--vb-navy-light);
+}
+
+tbody tr {
+  border-bottom: 1px solid var(--vb-border);
+  transition: background-color 0.15s;
+}
+
+tbody tr:nth-child(even) {
+  background-color: var(--vb-surface);
+}
+
+tbody tr:hover {
+  background-color: var(--vb-surface-hover);
+}
+
+td {
+  padding: 0.7rem 1rem;
+  vertical-align: top;
+}
+
+td.num, th.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* [K] Kinesthetic: Pasos de Acción Ejecutables y Checklists */
+.vark-k-block {
+  background: var(--vark-k-bg);
+  border: 1px solid #a7f3d0;
+  border-left: 5px solid var(--vark-k-color);
+  border-radius: 6px;
+  padding: 1.25rem;
+  margin: 1.5rem 0;
+  page-break-inside: avoid;
+}
+
+.step-list {
+  list-style: none;
+  padding-left: 0;
+  counter-reset: step-counter;
+  margin: 1.5rem 0;
+}
+
+.step-list li {
+  position: relative;
+  padding-left: 3rem;
+  margin-bottom: 1.25rem;
+  page-break-inside: avoid;
+}
+
+.step-list li::before {
+  content: counter(step-counter);
+  counter-increment: step-counter;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2rem;
+  height: 2rem;
+  background: var(--vb-emerald);
+  color: #ffffff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+/* Checklists Interactivas de Terreno */
+ul.contains-task-list {
+  list-style: none;
+  padding-left: 0.5rem;
+}
+
+ul.contains-task-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+input[type="checkbox"] {
+  accent-color: var(--vb-emerald);
+  margin-top: 0.25rem;
+  transform: scale(1.15);
+}
+
+/* ─── Alertas Estandarizadas de Markdown (GitHub Flavored) ────────────────── */
+blockquote {
+  margin: 1.5rem 0;
+  padding: 0.9rem 1.25rem;
+  border-left: 5px solid var(--vb-slate-muted);
+  background: var(--vb-surface);
+  border-radius: 0 6px 6px 0;
+  color: var(--vb-slate);
+  page-break-inside: avoid;
+}
+
+blockquote > p:last-child {
+  margin-bottom: 0;
+}
+
+/* Extensiones de Alerta [!NOTE], [!TIP], [!IMPORTANT], [!WARNING], [!CAUTION] */
+blockquote:has(p:first-child:contains("[!NOTE]")),
+.alert-note {
+  border-left-color: var(--state-info);
+  background: #f0f9ff;
+}
+
+blockquote:has(p:first-child:contains("[!TIP]")),
+.alert-tip {
+  border-left-color: var(--state-success);
+  background: #f0fdf4;
+}
+
+blockquote:has(p:first-child:contains("[!IMPORTANT]")),
+.alert-important {
+  border-left-color: var(--vb-navy);
+  background: #f8fafc;
+}
+
+blockquote:has(p:first-child:contains("[!WARNING]")),
+.alert-warning {
+  border-left-color: var(--state-warning);
+  background: #fffbeb;
+}
+
+blockquote:has(p:first-child:contains("[!CAUTION]")),
+.alert-caution {
+  border-left-color: var(--state-danger);
+  background: #fef2f2;
+}
+
+/* ─── Bloques de Código y Sintaxis Técnica ───────────────────────────────── */
+code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background-color: var(--vb-surface-hover);
+  color: #b91c1c;
+  padding: 0.2em 0.4em;
+  border-radius: 4px;
+  border: 1px solid var(--vb-border);
+}
+
+pre {
+  background-color: #0f172a;
+  color: #f8fafc;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  padding: 1.2rem 1.4rem;
+  border-radius: 8px;
+  overflow-x: auto;
+  line-height: 1.55;
+  margin: 1.5rem 0;
+  border: 1px solid #1e293b;
+  page-break-inside: avoid;
+}
+
+pre code {
+  background-color: transparent;
+  color: inherit;
+  padding: 0;
+  border: none;
+  font-size: inherit;
+}
+
+/* ─── Diagramas Mermaid y Gráficos Visuales ──────────────────────────────── */
+.mermaid,
+div.mermaid {
+  background: #ffffff !important;
+  border: 1px solid var(--vb-border);
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+  display: flex;
+  justify-content: center;
+  box-shadow: 0 2px 8px -1px rgba(0, 0, 0, 0.05);
+  page-break-inside: avoid;
+}
+
+/* ─── Badges y Etiquetas de Estado ────────────────────────────────────────── */
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: baseline;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.badge-success { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+.badge-warning { background: #fef3c7; color: #b45309; border: 1px solid #fde68a; }
+.badge-danger  { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+.badge-info    { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; }
+.badge-navy    { background: #e2e8f0; color: #0f2744; border: 1px solid #cbd5e1; }
+
+/* ─── Pie de Página Formal y Paginación ───────────────────────────────────── */
+.doc-footer {
+  margin-top: 4rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--vb-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  color: var(--vb-slate-muted);
+}
+
+/* ═════════════════════════════════════════════════════════════════════════════
+   ESTILOS ESPECÍFICOS DE IMPRESIÓN Y EXPORTACIÓN A PDF (@media print)
+   ═════════════════════════════════════════════════════════════════════════════ */
+@page {
+  size: A4 portrait;
+  margin: 20mm 15mm 20mm 15mm;
+
+  @top-left {
+    content: "Agrícola AgrÃ­cola Demo SpA";
+    font-size: 8pt;
+    font-family: sans-serif;
+    color: #64748b;
+  }
+
+  @top-right {
+    content: "Documento Técnico Oficial";
+    font-size: 8pt;
+    font-family: sans-serif;
+    color: #64748b;
+  }
+
+  @bottom-center {
+    content: "Página " counter(page) " de " counter(pages);
+    font-size: 8pt;
+    font-family: sans-serif;
+    color: #64748b;
+  }
+}
+
+@media print {
+  /* Forzar fondos y colores exactos en la impresión */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body {
+    background-color: #ffffff;
+    font-size: 11pt;
+    color: #0f172a;
+  }
+
+  .document-container,
+  .markdown-body,
+  article {
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+  }
+
+  /* Portada ocupa exactamente la primera página */
+  .doc-cover {
+    min-height: 90vh;
+    page-break-after: always;
+  }
+
+  /* Control de quiebres de página */
+  h1, h2, h3, h4 {
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+  h1 {
+    page-break-before: always;
+    break-before: always;
+  }
+
+  .doc-cover h1,
+  h1:first-of-type {
+    page-break-before: avoid;
+    break-before: avoid;
+  }
+
+  table,
+  pre,
+  blockquote,
+  .feynman-box,
+  .vark-v-block,
+  .vark-a-block,
+  .vark-k-block,
+  .kpi-grid,
+  .kpi-card,
+  .mermaid,
+  img {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  /* Enlaces impresos limpios */
+  a {
+    color: #0f2744 !important;
+    text-decoration: none !important;
+    border-bottom: none !important;
+  }
+
+  /* Ocultar elementos irrelevantes en la impresión */
+  .no-print,
+  .btn-print,
+  nav,
+  header.toolbar {
+    display: none !important;
+  }
+}
+
+
+    /* Barra Superior Flotante para Acciones Rápidas (Oculta al Imprimir) */
+    .top-action-bar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: #0f2744;
+      color: #ffffff;
+      padding: 0.65rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .top-action-bar-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .top-action-btns {
+      display: flex;
+      gap: 0.75rem;
+    }
+    .btn-action {
+      background: #10b981;
+      color: #ffffff;
+      border: none;
+      padding: 0.4rem 0.9rem;
+      border-radius: 4px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: background 0.15s ease-in-out;
+    }
+    .btn-action:hover {
+      background: #059669;
+    }
+    .btn-word {
+      background: #2563eb;
+    }
+    .btn-word:hover {
+      background: #1d4ed8;
+    }
+    @media print {
+      .top-action-bar {
+        display: none !important;
+      }
+    }
+  </style>
+
+  <!-- Bibliotecas de Renderizado: Marked (Markdown) + Mermaid (Diagramas) + KaTeX (Fórmulas) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/marked@9.1.2/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+</head>
+<body>
+
+  <!-- Barra de Herramientas de Exportación -->
+  <div class="top-action-bar no-print">
+    <div class="top-action-bar-title">
+      <span>🌱 ERP Agrícola Cosecha &amp; Gestión</span>
+      <span style="opacity:0.5;">|</span>
+      <span>📄 Plantilla Maestra: Documento Técnico / Operativo Formal</span>
+    </div>
+    <div class="top-action-btns">
+      <button class="btn-action btn-word" onclick="copyForWord()">📋 Copiar para Word</button>
+      <button class="btn-action" onclick="window.print()">🖨️ Guardar como PDF / Imprimir</button>
+    </div>
+  </div>
+
+  <main class="document-container">
+    <article id="doc-render-target" class="markdown-body">
+      <!-- El contenido formateado se inyecta dinámicamente aquí -->
+      <p style="text-align:center; padding:2rem; color:#64748b;">Cargando y renderizando documento formal...</p>
+    </article>
+  </main>
+
+  <script>
+    // Inicializar Mermaid para diagramas de flujo y arquitectura
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: 'neutral',
+      fontFamily: 'Plus Jakarta Sans, sans-serif'
+    });
+
+    const rawMarkdown = "# \ud83d\udcc4 Plantilla Maestra: Documento T\u00e9cnico / Operativo Formal\n## Metodolog\u00eda Dual: VARK (Visual, Auditivo, Lectura, Pr\u00e1ctica) + T\u00e9cnica Feynman\n### Agr\u00edcola AgrÃ­cola Demo SpA (RUT 76.000.000-0)\n\n---\n\n<!-- PORTADA EJECUTIVA FORMAL -->\n<div class=\"doc-cover\">\n  <div class=\"doc-cover-header\">\n    <span class=\"doc-cover-badge\">Documento Oficial de Operaci\u00f3n</span>\n    <h1 class=\"doc-cover-title\">Protocolo de Liquidaci\u00f3n y Control de Cosecha</h1>\n    <p class=\"doc-cover-subtitle\">Gu\u00eda de Procedimientos, Algoritmos Financieros y Resoluci\u00f3n en Terreno</p>\n  </div>\n\n  <div class=\"doc-cover-meta\">\n    <div class=\"doc-cover-meta-item\">\n      <span class=\"doc-cover-meta-label\">Organizaci\u00f3n</span>\n      <span class=\"doc-cover-meta-value\">Agr\u00edcola AgrÃ­cola Demo SpA</span>\n    </div>\n    <div class=\"doc-cover-meta-item\">\n      <span class=\"doc-cover-meta-label\">Versi\u00f3n del Sistema</span>\n      <span class=\"doc-cover-meta-value\">v1.8.0 (ERP Web CI4 + PG16)</span>\n    </div>\n    <div class=\"doc-cover-meta-item\">\n      <span class=\"doc-cover-meta-label\">Destinatarios</span>\n      <span class=\"doc-cover-meta-value\">Supervisores de Campo, Digitadores y Administraci\u00f3n</span>\n    </div>\n    <div class=\"doc-cover-meta-item\">\n      <span class=\"doc-cover-meta-label\">Fecha de Emisi\u00f3n</span>\n      <span class=\"doc-cover-meta-value\">Octubre 2026</span>\n    </div>\n  </div>\n</div>\n\n---\n\n## 1. \ud83d\udca1 La Intuici\u00f3n Feynman (Explicaci\u00f3n en Palabras Simples)\n\n> *\"Si no puedes explic\u00e1rselo a un ni\u00f1o de 10 a\u00f1os, en realidad no lo entiendes.\"* \u2014 Richard Feynman\n\n<div class=\"feynman-box\">\n  <div class=\"feynman-title\">El Concepto Central en 30 Segundos</div>\n  <p>El sistema ERP de cosecha funciona exactamente como una balanza transparente: cada caja de fruta pesada en el predio se convierte inmediatamente en dinero para el cosechador. Al final de la semana, sumamos todos los kilos recolectados, multiplicamos por la tarifa acordada, restamos los pasajes del furg\u00f3n y los vales de dinero que ya se le entregaron por adelantado, y el resultado exacto es lo que se paga en su boleta.</p>\n</div>\n\n<div class=\"feynman-analogy\">\n  <strong>Analog\u00eda de Terreno:</strong> Imagina una libreta de almac\u00e9n donde anotas los kilos que entregas cada tarde. Si entregaste 100 kilos a $600, tu saldo a favor es $60.000. Si el martes pediste $20.000 para el almuerzo y el furg\u00f3n cobr\u00f3 $2.500 por el viaje, el viernes el almac\u00e9n no tiene que recalcular nada raro: toma tus $60.000, descuenta los $22.500 que ya consumiste y te entrega en mano tus $37.500 limpios. Cero misterio, cero errores de l\u00e1piz.\n</div>\n\n---\n\n## 2. \ud83d\udc41\ufe0f Dimensi\u00f3n Visual (V) \u2014 Diagramas y M\u00e9tricas Clave\n\n### 2.1. Flujo de Informaci\u00f3n entre Terreno y Pago\n```mermaid\nflowchart LR\n    subgraph Campo[\"1. Predio / Terreno\"]\n        Pesa[\"Pesaje en B\u00e1scula<br>(Kilos por Cosechador)\"]\n        Furgon[\"Asistencia Cuadrilla<br>(Furg\u00f3n y Chofer)\"]\n    end\n\n    subgraph Sistema[\"2. ERP AgrÃ­cola ERP\"]\n        Scan[\"Escaneo / Subida Excel<br>(OCR + Verificaci\u00f3n)\"]\n        Calculo[\"Motor Financiero<br>(Bruto - Furg\u00f3n - Vales)\"]\n    end\n\n    subgraph Pago[\"3. Pago Final\"]\n        Boleta[\"Boleta con QR<br>(Auditor\u00eda Inmutable)\"]\n        Transf[\"Transferencia / Efectivo\"]\n    end\n\n    Pesa --> Scan\n    Furgon --> Scan\n    Scan --> Calculo\n    Calculo --> Boleta\n    Boleta --> Transf\n```\n\n### 2.2. Indicadores Clave del Proceso (KPIs)\n<div class=\"kpi-grid\">\n  <div class=\"kpi-card\">\n    <div class=\"kpi-number\">100%</div>\n    <div class=\"kpi-label\">Alineaci\u00f3n con Planilla Modelo</div>\n  </div>\n  <div class=\"kpi-card\">\n    <div class=\"kpi-number\">$0</div>\n    <div class=\"kpi-label\">Discrepancias en Liquidaci\u00f3n</div>\n  </div>\n  <div class=\"kpi-card\">\n    <div class=\"kpi-number\">&lt; 3 seg</div>\n    <div class=\"kpi-label\">Emisi\u00f3n de Boleta con QR</div>\n  </div>\n  <div class=\"kpi-card\">\n    <div class=\"kpi-number\">0 Mocks</div>\n    <div class=\"kpi-label\">Datos 100% Reales en Producci\u00f3n</div>\n  </div>\n</div>\n\n---\n\n## 3. \ud83d\udc42 Dimensi\u00f3n Auditiva / Conversacional (A) \u2014 Preguntas Frecuentes y Di\u00e1logo\n\n<div class=\"speech-bubble\">\n  <strong>Supervisor en Terreno:</strong> <em>\"\u00bfQu\u00e9 pasa si un cosechador se cambi\u00f3 de cuadrilla a mitad de d\u00eda o el furg\u00f3n llev\u00f3 a 3 personas de otro predio?\"</em><br><br>\n  <strong>Respuesta del Sistema:</strong> <em>\"No te preocupes por recalcular manualmente. El sistema liquida a la persona por su RUT \u00fanico. El costo del furg\u00f3n se divide autom\u00e1ticamente entre las personas registradas en esa lista de traslado de ese d\u00eda espec\u00edfico. Cada registro de peso mantiene su predio y tarifa individual intactos.\"</em>\n</div>\n\n> [!NOTE]\n> **Aclaraci\u00f3n Verbal Importante:** Cuando revises las planillas, recuerda que las fechas no se promedian. Si una persona trabaj\u00f3 en 2 fundos distintos el mismo d\u00eda, el sistema agrupa los montos por separado para mantener el costo contable exacto de cada predio.\n\n> [!WARNING]\n> **Alerta de Saldo Negativo:** Si los adelantos solicitados por el trabajador superan el monto cosechado, el sistema no bloquea el c\u00e1lculo; emite una alerta roja visible para que el administrador decida si autoriza un saldo retenido o posterga el cobro del vale para el siguiente per\u00edodo.\n\n---\n\n## 4. \ud83d\udcd6 Dimensi\u00f3n Lectura / Escritura (R) \u2014 Tablas, F\u00f3rmulas y Reglas Formales\n\n### 4.1. F\u00f3rmulas Matem\u00e1ticas Oficiales\n1. **Monto Bruto Cosecha ($B$):**\n   $$B = \\text{Kilos Recolectados} \\times \\text{Tarifa Fundo pactada}$$\n2. **Descuento de Transporte ($T$):**\n   $$T = \\text{Costo Diario Furg\u00f3n} \\times \\text{D\u00edas Asistidos}$$\n3. **Monto L\u00edquido a Pagar ($L$):**\n   $$L = B - T - \\sum \\text{Adelantos del Per\u00edodo}$$\n\n### 4.2. Matriz de Estados de la Liquidaci\u00f3n\n| Estado | Condici\u00f3n Matem\u00e1tica | Acci\u00f3n Operativa | Permiso Requerido |\n| :--- | :--- | :--- | :--- |\n| <span class=\"badge badge-success\">Conforme</span> | $L > 0$ sin observaciones | Generar Boleta oficial A4 con c\u00f3digo QR | Supervisor / Digitador |\n| <span class=\"badge badge-warning\">Retenci\u00f3n</span> | Adelantos $\\ge 80\\%$ del Bruto | Revisi\u00f3n por Jefatura antes del pago | Gestor Operativo |\n| <span class=\"badge badge-danger\">D\u00e9ficit</span> | $L < 0$ (Deuda con la empresa) | Alerta cr\u00edtica: refinanciar o congelar vale | Administrador T\u00e9cnico |\n| <span class=\"badge badge-info\">Auditor\u00eda</span> | Tarifa fuera de rango ($< \\$400$ o $> \\$1.200$) | Revalidar contrato de fundo | Contralor\u00eda |\n\n---\n\n## 5. \ud83d\udee0\ufe0f Dimensi\u00f3n Kinest\u00e9sica / Pr\u00e1ctica (K) \u2014 Procedimiento Paso a Paso\n\nSigue esta secuencia operativa directamente en la pantalla del ERP:\n\n<ol class=\"step-list\">\n  <li>\n    <strong>Ingreso al M\u00f3dulo de Cosecha:</strong><br>\n    Navega a <code>Cosecha &gt; Escaneo y Carga de Planillas</code> desde el men\u00fa lateral.\n  </li>\n  <li>\n    <strong>Selecci\u00f3n o Arrastre del Archivo:</strong><br>\n    Arrastra el archivo Excel (<code>.xlsx</code>) o foto de la planilla f\u00edsica. Si el libro contiene m\u00faltiples semanas u hojas, el sistema seleccionar\u00e1 autom\u00e1ticamente el <em>Consolidado general</em>.\n  </li>\n  <li>\n    <strong>Aprobaci\u00f3n de la Estructura de Columnas:</strong><br>\n    Revisa la matriz minimalista: comprueba que las columnas detectadas correspondan a <code>RUT</code>, <code>Nombre</code>, <code>Kilos</code> y <code>Furg\u00f3n</code>. Haz clic en <strong>Aprobar Estructura</strong>.\n  </li>\n  <li>\n    <strong>Asentamiento At\u00f3mico en la Base de Datos:</strong><br>\n    Presiona <strong>Guardar Lote</strong>. El sistema procesa todos los registros dentro de una transacci\u00f3n PostgreSQL. Si todo es conforme, se registrar\u00e1 el evento inmutable en auditor\u00eda.\n  </li>\n</ol>\n\n### 5.1. Lista de Verificaci\u00f3n en Terreno (Checklist de Salida)\n- [ ] Todos los RUTs validados contra el algoritmo M\u00f3dulo 11 (sin errores de d\u00edgito verificador).\n- [ ] Chofer y furg\u00f3n asignados a la cuadrilla de la jornada.\n- [ ] No existen registros con tarifas en cero o predios no asociados.\n- [ ] El reporte de auditor\u00eda coincide al centavo con la planilla f\u00edsica firmada en b\u00e1scula.\n\n---\n\n<!-- PIE DE P\u00c1GINA FORMAL -->\n<div class=\"doc-footer\">\n  <span>Agr\u00edcola AgrÃ­cola Demo SpA \u00b7 Sistema ERP v1.8.0</span>\n  <span>Documento generado bajo el est\u00e1ndar SDLC docs/lifecycle/</span>\n</div>\n";
+
+    document.addEventListener("DOMContentLoaded", function() {
+      const target = document.getElementById("doc-render-target");
+      
+      // Configurar marcado seguro de Markdown
+      marked.setOptions({
+        gfm: true,
+        breaks: false,
+        headerIds: true
+      });
+
+      // Preprocesar diagramas Mermaid en bloques de código
+      let processed = rawMarkdown.replace(/```mermaid([\s\S]*?)```/g, function(match, code) {
+        return '<div class="mermaid">' + code.trim() + '</div>';
+      });
+
+      // Preprocesar fórmulas LaTeX KaTeX $$ ... $$ y $ ... $
+      processed = processed.replace(/\$\$([\s\S]*?)\$\$/g, function(match, math) {
+        try {
+          return '<div style="text-align:center; margin:1rem 0;">' + katex.renderToString(math.trim(), { displayMode: true }) + '</div>';
+        } catch(e) {
+          return match;
+        }
+      });
+      processed = processed.replace(/\$([^$\n]+)\$/g, function(match, math) {
+        try {
+          return katex.renderToString(math.trim(), { displayMode: false });
+        } catch(e) {
+          return match;
+        }
+      });
+
+      // Renderizar a HTML
+      target.innerHTML = marked.parse(processed);
+
+      // Post-procesar alertas estilo GitHub [!NOTE], [!TIP], etc.
+      const blockquotes = target.querySelectorAll("blockquote");
+      blockquotes.forEach(bq => {
+        const text = bq.innerHTML;
+        if (text.includes("[!NOTE]")) {
+          bq.classList.add("alert-note");
+          bq.innerHTML = text.replace("[!NOTE]", "<strong>ℹ️ NOTA:</strong>");
+        } else if (text.includes("[!TIP]")) {
+          bq.classList.add("alert-tip");
+          bq.innerHTML = text.replace("[!TIP]", "<strong>💡 CONSEJO PRÁCTICO:</strong>");
+        } else if (text.includes("[!IMPORTANT]")) {
+          bq.classList.add("alert-important");
+          bq.innerHTML = text.replace("[!IMPORTANT]", "<strong>📌 IMPORTANTE:</strong>");
+        } else if (text.includes("[!WARNING]")) {
+          bq.classList.add("alert-warning");
+          bq.innerHTML = text.replace("[!WARNING]", "<strong>⚠️ ADVERTENCIA:</strong>");
+        } else if (text.includes("[!CAUTION]")) {
+          bq.classList.add("alert-caution");
+          bq.innerHTML = text.replace("[!CAUTION]", "<strong>🛑 PRECAUCIÓN:</strong>");
+        }
+      });
+
+      // Renderizar Mermaid
+      setTimeout(() => {
+        mermaid.run();
+      }, 100);
+    });
+
+    // Función para copiar con formato enriquecido directo a Microsoft Word
+    function copyForWord() {
+      const target = document.getElementById("doc-render-target");
+      const htmlContent = target.innerHTML;
+      
+      const blob = new Blob([htmlContent], { type: 'text/html' });
+      const textBlob = new Blob([target.innerText], { type: 'text/plain' });
+
+      if (navigator.clipboard && window.ClipboardItem) {
+        const item = new ClipboardItem({
+          'text/html': blob,
+          'text/plain': textBlob
+        });
+        navigator.clipboard.write([item]).then(() => {
+          alert("¡Copiado con éxito! Ahora abre Microsoft Word y presiona Ctrl + V para pegar con diseño completo, tablas y colores.");
+        }).catch(err => {
+          console.error("Error al copiar al portapapeles: ", err);
+          fallbackCopy();
+        });
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    function fallbackCopy() {
+      const target = document.getElementById("doc-render-target");
+      const range = document.createRange();
+      range.selectNode(target);
+      window.getSelection().removeAllRanges();
+      window.getSelection().addRange(range);
+      document.execCommand("copy");
+      window.getSelection().removeAllRanges();
+      alert("¡Contenido seleccionado y copiado! Puedes pegarlo en Word con Ctrl + V.");
+    }
+  </script>
+</body>
+</html>

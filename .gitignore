@@ -1,0 +1,355 @@
+#-------------------------
+# Operating Specific Junk Files
+#-------------------------
+
+# OS X
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# OS X Thumbnails
+._*
+
+# Windows image file caches
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Recycle Bin used on file shares
+$RECYCLE.BIN/
+
+# Windows Installer files
+*.cab
+*.msi
+*.msm
+*.msp
+
+# Windows shortcuts
+*.lnk
+
+# Linux
+*~
+
+# KDE directory preferences
+.directory
+
+# Linux trash folder which might appear on any partition or disk
+.Trash-*
+
+#-------------------------
+# Environment Files
+#-------------------------
+# These should never be under version control,
+# as it poses a security risk.
+.env
+.env.local
+.env.production
+.env.development
+.env.testing
+*.db
+*.sqlite
+*.sqlite3
+.vagrant
+Vagrantfile
+env
+/env/
+env/
+
+#-------------------------
+# Temporary Files
+#-------------------------
+writable/# cache/*
+!writable/# cache/index.html
+
+writable/logs/*
+!writable/logs/index.html
+
+writable/session/*
+!writable/session/index.html
+
+writable/uploads/*
+!writable/uploads/index.html
+
+writable/debugbar/*
+!writable/debugbar/index.html
+
+php_errors.log
+
+#-------------------------
+# User Guide Temp Files
+#-------------------------
+user_guide_src/build/*
+user_guide_src/cilexer/build/*
+user_guide_src/cilexer/dist/*
+user_guide_src/cilexer/pycilexer.egg-info/*
+
+#-------------------------
+# Test Files
+#-------------------------
+tests/coverage*
+
+# Don't save phpunit under version control.
+phpunit
+
+#-------------------------
+# Composer
+#-------------------------
+vendor/
+
+#-------------------------
+# IDE / Development Files
+#-------------------------
+
+# Modules Testing
+_modules/*
+
+# phpenv local config
+.php-version
+
+# Jetbrains editors (PHPStorm, etc)
+.idea/
+*.iml
+
+# NetBeans
+/nbproject/
+/build/
+/nbbuild/
+/dist/
+/nbdist/
+/nbactions.xml
+/nb-configuration.xml
+/.nb-gradle/
+
+# Sublime Text
+*.tmlanguage.cache
+*.tmPreferences.cache
+*.stTheme.cache
+*.sublime-workspace
+*.sublime-project
+.phpintel
+/api/
+
+# Visual Studio Code
+.vscode/
+.history/
+*.code-workspace
+
+/results/
+/phpunit*.xml
+
+# =====================================
+# OS / IDE / Editor
+# =====================================
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Linux
+*~
+
+# VS Code
+.vscode/
+.history/
+*.code-workspace
+
+# PHPStorm / JetBrains
+.idea/
+*.iml
+
+# =====================================
+# Docker
+# =====================================
+
+/docker-compose.override.yml
+.env.docker
+
+# =====================================
+# Logs / Temp
+# =====================================
+
+*.log
+*.tmp
+*.swp
+*.bak
+*.old
+
+# =====================================
+# ARCHIVOS CRÍTICOS DE SEGURIDAD
+# =====================================
+
+# Configuraciones de base de datos con credenciales
+app/Config/Database.php.local
+app/Config/Database.php.production
+database_config.php
+db_config.php
+config/database.php
+
+# Archivos de configuración con claves secretas
+app/Config/Encryption.php.local
+app/Config/App.php.local
+encryption_keys.txt
+secret_keys.txt
+api_keys.txt
+
+# Certificados SSL y claves privadas
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+ssl/
+certificates/
+
+# Archivos de sesión y cookies
+cookies.txt
+session_data/
+*.session
+
+# Backups de base de datos (pueden contener datos sensibles)
+*.sql
+!docker/db/init.sql
+*.dump
+*.backup
+backups/
+database_backups/
+db_backup_*
+
+# Archivos de configuración del servidor
+.htaccess.local
+.htaccess.production
+apache_config/
+nginx_config/
+server_config/
+
+# Archivos de migración con datos sensibles
+app/Database/Migrations/*_sensitive_*
+app/Database/Seeds/*_production_*
+
+# Archivos de logs que pueden contener información sensible
+error.log
+access.log
+debug.log
+application.log
+
+# Archivos temporales de uploads
+uploads/temp/
+temp_uploads/
+user_uploads/
+
+# Archivos de cache que pueden contener datos sensibles
+# cache/
+*.cache
+
+# Archivos de configuración de herramientas de desarrollo
+.env.example.local
+docker-compose.override.yml
+vagrant_config/
+
+# Archivos de pruebas con datos reales
+test_data/
+sample_data/
+production_data/
+
+# =====================================
+# PostgreSQL
+# =====================================
+
+# Archivos de configuración de PostgreSQL
+postgresql.conf
+pg_hba.conf
+pg_ident.conf
+
+# Dumps y backups de PostgreSQL
+*.sql
+!docker/db/init.sql
+*.dump
+*.backup
+pg_dump_*
+database_dump_*
+
+# =====================================
+# XAMPP / WAMP / MAMP
+# =====================================
+
+# Configuraciones locales de XAMPP
+xampp/
+htdocs/
+apache/
+mysql/
+php/
+
+# =====================================
+# Archivos específicos del proyecto VGH
+# =====================================
+
+# Archivos de configuración específicos del entorno
+vgh_config.php
+production_settings.php
+local_settings.php
+
+# Archivos con datos de prueba reales
+real_data/
+production_backup/
+client_data/
+public/uploads/scans/*
+!public/uploads/scans/.gitkeep
+public/null/
+
+# Credenciales y archivos de bootstrap
+writable/*.txt
+writable/bootstrap_credentials.txt
+!docker/php/
+!docker/php/Dockerfile
+!docker/php/php.ini
+writable/*.xlsx
+.privadomd
+
+
+# Runtime & Debug files (preservando estructura de directorios writable para CI4)
+writable/cache/*
+!writable/cache/.gitkeep
+!writable/cache/index.html
+
+writable/debugbar/*
+!writable/debugbar/.gitkeep
+!writable/debugbar/index.html
+
+writable/session/*
+!writable/session/.gitkeep
+!writable/session/index.html
+
+writable/logs/*
+!writable/logs/.gitkeep
+!writable/logs/index.html
+
+writable/uploads/*
+!writable/uploads/.gitkeep
+!writable/uploads/index.html
+
+writable/*.json
+writable/*.txt
+*.xlsx
+!writable/test_franco.xlsx
+!public/uploads/scans/1793172207_353847e2f12949372090.xlsx
+
+public/uploads/scans/**
+!public/uploads/scans/.gitkeep
+!public/uploads/scans/1793172207_353847e2f12949372090.xlsx
+
+build/
+*.sha256
+backups/**
+
+# Testing artifacts
+node_modules/
+test-results/
+playwright-report/
+*.jtl
+tests/jmeter/html_report*

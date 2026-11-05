@@ -1,0 +1,794 @@
+/* ==========================================================================
+   SISTEMA ERP COSECHA & GESTIÓN - HOJA DE ESTILOS CORPORATIVA (BEM + PRINT)
+   Paleta corporativa oficial
+   ========================================================================== */
+
+:root {
+  /* Marca Primaria - Hoja de Vid y Campo */
+  --vb-primary: #13490b;
+  --vb-primary-hover: #1e6c13;
+  --vb-primary-dark: #0a2906;
+  --vb-primary-light: #e8f3e6;
+
+  /* Marca Secundaria - Uvas, Berries y Frutillas */
+  --vb-berry: #550e3a;
+  --vb-berry-hover: #751450;
+  --vb-blueberry: #3b3b98;
+  --vb-mora: #7d4dc3;
+  --vb-strawberry: #d92027;
+
+  /* Neutros y Superficies */
+  --vb-bg: #f4f7f4;
+  --vb-card-bg: #ffffff;
+  --vb-border: #d4e0d2;
+  --vb-text: #192418;
+  --vb-text-muted: #5e6b5d;
+
+  /* Sombras */
+  --vb-shadow-sm: 0 1px 3px rgba(19, 73, 11, 0.08);
+  --vb-shadow-md: 0 4px 12px rgba(19, 73, 11, 0.12);
+}
+
+/* Reset y Base */
+body {
+  background-color: var(--vb-bg);
+  color: var(--vb-text);
+  font-family: 'Source Sans Pro', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+/* Navbar Corporativo */
+.vb-navbar {
+  background: linear-gradient(135deg, var(--vb-primary) 0%, #0e3708 100%);
+  border-bottom: 3px solid var(--vb-berry);
+  box-shadow: var(--vb-shadow-md);
+  padding: 0.6rem 1.2rem;
+}
+
+.vb-navbar__brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: #ffffff !important;
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 0.5px;
+}
+
+.vb-navbar__logo {
+  height: 44px;
+  width: 44px;
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 2px;
+  object-fit: cover;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.vb-navbar__rut {
+  font-size: 0.75rem;
+  display: block;
+  color: #a8d5a2;
+  font-weight: 400;
+}
+
+.vb-navbar__nav .nav-link {
+  color: #e5f0e3 !important;
+  font-weight: 600;
+  padding: 0.5rem 0.8rem;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.vb-navbar__nav .nav-link:hover,
+.vb-navbar__nav .nav-link.active {
+  color: #ffffff !important;
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Tarjetas y Contenedores */
+.vb-card {
+  background: var(--vb-card-bg);
+  border: 1px solid var(--vb-border);
+  border-radius: 10px;
+  box-shadow: var(--vb-shadow-sm);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vb-card__header {
+  border-bottom: 2px solid var(--vb-border);
+  padding-bottom: 0.8rem;
+  margin-bottom: 1.2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.vb-card__title {
+  color: var(--vb-primary);
+  font-weight: 700;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Botones Corporativos */
+.btn-vb-primary {
+  background-color: var(--vb-primary);
+  color: #ffffff;
+  border: none;
+  font-weight: 600;
+  padding: 0.5rem 1.1rem;
+  border-radius: 6px;
+  transition: background 0.2s ease;
+}
+
+.btn-vb-primary:hover {
+  background-color: var(--vb-primary-hover);
+  color: #ffffff;
+}
+
+.btn-vb-berry {
+  background-color: var(--vb-berry);
+  color: #ffffff;
+  border: none;
+  font-weight: 600;
+}
+
+.btn-vb-berry:hover {
+  background-color: var(--vb-berry-hover);
+  color: #ffffff;
+}
+
+/* Tablas Responsivas */
+.vb-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--vb-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.vb-table th {
+  background-color: #eaf1ea;
+  color: var(--vb-primary-dark);
+  font-weight: 700;
+  padding: 10px 12px;
+  border-bottom: 2px solid var(--vb-border);
+  text-align: left;
+  font-size: 0.88rem;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+/* Encabezados Ordenables (Click para ordenar) */
+.vb-table th.sortable {
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+  transition: background-color 0.2s ease;
+}
+
+.vb-table th.sortable:hover {
+  background-color: #dce7dc;
+}
+
+.vb-table th.sortable .sort-icon {
+  margin-left: 6px;
+  font-size: 0.75rem;
+  opacity: 0.4;
+  transition: opacity 0.2s;
+}
+
+.vb-table th.sortable:hover .sort-icon,
+.vb-table th.sortable.sorted-asc .sort-icon,
+.vb-table th.sortable.sorted-desc .sort-icon {
+  opacity: 1;
+}
+
+.vb-table th.sortable.sorted-asc,
+.vb-table th.sortable.sorted-desc {
+  background-color: #d5e5d5;
+  color: var(--vb-primary);
+}
+
+/* Botones de Filtro Rápido de Tablas */
+.btn-vb-filter {
+  background-color: #ffffff;
+  border: 1px solid var(--vb-border);
+  color: var(--vb-text);
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.btn-vb-filter:hover {
+  background-color: #f0f4f0;
+  border-color: var(--vb-primary-light);
+}
+
+.btn-vb-filter.active {
+  background-color: var(--vb-primary);
+  border-color: var(--vb-primary);
+  color: #ffffff;
+}
+
+.btn-vb-filter.active .badge {
+  background-color: rgba(255, 255, 255, 0.25) !important;
+  color: #ffffff !important;
+}
+
+.vb-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--vb-border);
+  vertical-align: middle;
+  font-size: 0.92rem;
+}
+
+.vb-table tbody tr:hover {
+  background-color: #f7faf7;
+}
+
+/* Badges y Alertas */
+.vb-badge-active {
+  background-color: var(--vb-primary-light);
+  color: var(--vb-primary);
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+}
+
+.vb-alert-negative {
+  background-color: #fde8e8;
+  color: var(--vb-strawberry);
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid #f8b4b4;
+}
+
+/* Matriz Pivote Mensual */
+.vb-matrix-table th, .vb-matrix-table td {
+  padding: 6px 4px;
+  text-align: center;
+  font-size: 0.8rem;
+}
+
+.vb-matrix-table th.col-worker {
+  text-align: left;
+  min-width: 170px;
+  position: sticky;
+  left: 0;
+  background-color: #eaf1ea;
+  z-index: 2;
+}
+
+.vb-matrix-table td.col-worker {
+  position: sticky;
+  left: 0;
+  background-color: #ffffff;
+  z-index: 1;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   PAGINACIÓN Y CONTROLES DE TABLA CORPORATIVOS (BEM + SISTEMA ERP)
+   ========================================================================== */
+.vb-table-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--vb-border);
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+}
+
+.vb-table-controls__pagesize {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--vb-text-muted);
+}
+
+.vb-table-controls__pagesize select {
+  font-size: 0.85rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+  border: 1px solid var(--vb-border);
+  background-color: #ffffff;
+  color: var(--vb-text);
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.vb-table-controls__pagesize select:focus {
+  border-color: var(--vb-primary);
+  box-shadow: 0 0 0 2px rgba(19, 73, 11, 0.15);
+}
+
+.vb-table-controls__search {
+  position: relative;
+  min-width: 220px;
+  max-width: 320px;
+}
+
+.vb-table-controls__search input {
+  width: 100%;
+  font-size: 0.85rem;
+  padding: 0.35rem 2rem 0.35rem 2.2rem;
+  border-radius: 20px;
+  border: 1px solid var(--vb-border);
+  outline: none;
+  transition: all 0.2s ease-in-out;
+  background-color: #fafbfa;
+}
+
+.vb-table-controls__search input:focus {
+  background-color: #ffffff;
+  border-color: var(--vb-primary);
+  box-shadow: 0 0 0 3px rgba(19, 73, 11, 0.12);
+}
+
+.vb-table-controls__search i {
+  position: absolute;
+  left: 0.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--vb-text-muted);
+  font-size: 0.8rem;
+  pointer-events: none;
+}
+
+.vb-table-controls__search .btn-clear-search {
+  position: absolute;
+  right: 0.6rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--vb-text-muted);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+}
+
+.vb-table-controls__search .btn-clear-search:hover {
+  color: var(--vb-berry);
+}
+
+.vb-table-pagination-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background-color: #ffffff;
+  border-top: 1px solid var(--vb-border);
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+}
+
+.vb-table-pagination-info {
+  font-size: 0.85rem;
+  color: var(--vb-text-muted);
+}
+
+.vb-pagination {
+  display: flex;
+  gap: 3px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.vb-pagination .page-item .page-link {
+  color: var(--vb-text);
+  border: 1px solid var(--vb-border);
+  border-radius: 6px;
+  font-size: 0.82rem;
+  padding: 0.3rem 0.65rem;
+  text-decoration: none;
+  background-color: #ffffff;
+  transition: all 0.15s ease-in-out;
+  cursor: pointer;
+  user-select: none;
+  min-width: 32px;
+  text-align: center;
+}
+
+.vb-pagination .page-item .page-link:hover {
+  background-color: var(--vb-primary-light);
+  border-color: var(--vb-primary);
+  color: var(--vb-primary-dark);
+}
+
+.vb-pagination .page-item.active .page-link {
+  background-color: var(--vb-primary);
+  border-color: var(--vb-primary);
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: 0 2px 4px rgba(19, 73, 11, 0.2);
+}
+
+.vb-pagination .page-item.disabled .page-link {
+  color: #adb5bd;
+  pointer-events: none;
+  background-color: #f8f9fa;
+  border-color: #e9ecef;
+}
+
+.vb-boleta-header-logo {
+  height: 68px;
+  max-width: 150px;
+  object-fit: contain;
+  display: block;
+}
+
+/* Marca de agua centrada en el documento de liquidación */
+.vb-boleta-page {
+  position: relative;
+  overflow: hidden;
+}
+
+.vb-boleta-watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 320px;
+  max-width: 55%;
+  pointer-events: none;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vb-boleta-watermark img {
+  width: 100%;
+  height: auto;
+  max-height: 280px;
+  object-fit: contain;
+  opacity: 0.12;
+  filter: contrast(1.05);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ==========================================================================
+   AUTOCOMPLETADO Y BUSCADORES REACTIVOS EN VIVO (SISTEMA ERP)
+   ========================================================================== */
+.vb-autocomplete-wrapper {
+  position: relative !important;
+  width: 100%;
+}
+
+.vb-autocomplete-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 1060;
+  max-height: 270px;
+  overflow-y: auto;
+  background-color: #ffffff;
+  border: 1px solid #c2d6bf;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+  margin-top: 3px;
+  padding: 4px 0;
+}
+
+.vb-autocomplete-item {
+  padding: 8px 14px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #f2f5f2;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  font-size: 0.92rem;
+  color: #2b3a2a;
+}
+
+.vb-autocomplete-item:last-child {
+  border-bottom: none;
+}
+
+.vb-autocomplete-item:hover,
+.vb-autocomplete-item.is-active {
+  background-color: #eaf5e7 !important;
+  color: #1b4d1b !important;
+  font-weight: 600;
+}
+
+.vb-autocomplete-item.is-active .vb-autocomplete-meta {
+  color: #2b5e2b !important;
+}
+
+.vb-autocomplete-main {
+  display: flex;
+  flex-direction: column;
+}
+
+.vb-autocomplete-name {
+  font-weight: 600;
+  color: inherit;
+}
+
+.vb-autocomplete-meta {
+  font-size: 0.78rem;
+  color: #6c757d;
+  margin-top: 1px;
+}
+
+.vb-autocomplete-badge {
+  font-size: 0.75rem;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background-color: #f0f4f0;
+  color: #2d5a27;
+  border: 1px solid #d5e4d2;
+  white-space: nowrap;
+}
+
+.vb-match-highlight {
+  background-color: #fff3cd !important;
+  color: #664d03 !important;
+  padding: 0 2px !important;
+  border-radius: 3px !important;
+  font-weight: 700 !important;
+  box-shadow: 0 0 0 1px rgba(255, 193, 7, 0.35);
+}
+
+.vb-table-single-match {
+  animation: vbPulseMatch 1.5s ease infinite alternate;
+}
+
+@keyframes vbPulseMatch {
+  from { background-color: #ffffff; }
+  to { background-color: #eaf7e8; }
+}
+
+/* ==========================================================================
+   POP UP PERSONALIZADO DE CONFIRMACIÓN Y ELIMINACIÓN (SISTEMA ERP)
+   ========================================================================== */
+.vb-modal-confirm .modal-content {
+  border-radius: 14px;
+  border: none;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15), 0 10px 10px -5px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+.vb-modal-confirm__icon {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+  font-size: 1.85rem;
+}
+
+.vb-modal-confirm__icon--danger {
+  background-color: #fee2e2;
+  color: #dc2626;
+}
+
+.vb-modal-confirm__icon--warning {
+  background-color: #fef3c7;
+  color: #d97706;
+}
+
+.vb-modal-confirm__icon--info {
+  background-color: #e0f2fe;
+  color: #0284c7;
+}
+
+.vb-modal-confirm__title {
+  font-weight: 700;
+  color: #0f172a;
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.vb-modal-confirm__body {
+  color: #475569;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin-bottom: 1.5rem;
+  padding: 0 0.5rem;
+}
+
+.vb-modal-confirm__actions {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.vb-modal-confirm__actions .btn {
+  min-width: 125px;
+  font-weight: 600;
+  padding: 0.55rem 1.25rem;
+  border-radius: 8px;
+}
+
+/* ==========================================================================
+   ESTILOS DE IMPRESIÓN OFICIAL (BOLETA TAMAÑO OFICIO / CARTA / A4 @media print)
+   ========================================================================== */
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Tamaño de página automático para permitir orientación Vertical/Horizontal y formato Oficio/Carta */
+  @page {
+    size: auto;
+    margin: 8mm 10mm;
+  }
+
+  html, body {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    font-size: 10pt;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: auto !important;
+  }
+
+  /* Ocultar elementos web, navegación, sidebar y botones */
+  .vb-sidebar,
+  .vb-topbar,
+  .vb-splash-screen,
+  .vb-sidebar-backdrop,
+  header,
+  aside,
+  footer,
+  nav,
+  .vb-navbar,
+  .no-print,
+  .btn,
+  .vb-actions,
+  .vb-table-controls,
+  .vb-table-pagination-wrapper {
+    display: none !important;
+  }
+
+  .vb-boleta-header-logo {
+    display: block !important;
+    height: 68px !important;
+    max-width: 150px !important;
+    object-fit: contain !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Resetear contenedores para que no agreguen margen ni altura extra */
+  .vb-main-wrapper,
+  main,
+  .container,
+  .container-fluid {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    margin-left: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    min-height: auto !important;
+    height: auto !important;
+  }
+
+  /* La boleta ocupa exactamente una hoja sin desbordar a página 2 */
+  .vb-boleta-page {
+    border: 1.5px solid #000000 !important;
+    padding: 6mm 8mm !important;
+    margin: 0 auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: auto !important;
+    height: auto !important;
+    box-sizing: border-box !important;
+    position: relative !important;
+    overflow: hidden !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+
+  /* Marca de agua OFICIAL SUPERPUESTA calibrada para impresión física en papel */
+  .vb-boleta-watermark {
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    width: 320px !important;
+    max-width: 55% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    z-index: 0 !important;
+    pointer-events: none !important;
+  }
+
+  .vb-boleta-watermark img {
+    width: 100% !important;
+    height: auto !important;
+    max-height: 280px !important;
+    object-fit: contain !important;
+    opacity: 0.12 !important; /* Calibrado para fijación nítida de tinta/tóner en papel físico */
+    filter: contrast(1.05) !important;
+    display: block !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Tablas compactas en impresión para calce perfecto */
+  .vb-boleta-table th,
+  .vb-boleta-table td,
+  table.table-sm th,
+  table.table-sm td {
+    padding: 3px 6px !important;
+    font-size: 8.5pt !important;
+  }
+
+  /* Todas las filas visibles */
+  table tbody tr {
+    display: table-row !important;
+  }
+
+  .vb-boleta-header {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    border-bottom: 2px solid #000000 !important;
+    padding-bottom: 6px !important;
+    margin-bottom: 8px !important;
+  }
+
+  .vb-boleta-qr {
+    width: 90px !important;
+    height: 90px !important;
+  }
+
+  .vb-boleta-qr img,
+  .vb-boleta-qr canvas {
+    width: 90px !important;
+    height: 90px !important;
+  }
+
+  .vb-boleta-signatures {
+    margin-top: 14px !important;
+    padding-top: 8px !important;
+  }
+
+  .vb-signature-box {
+    border-top: 1px solid #000000 !important;
+    width: 200px !important;
+    text-align: center !important;
+    padding-top: 4px !important;
+    font-size: 8.5pt !important;
+  }
+}
